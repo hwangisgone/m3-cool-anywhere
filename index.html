@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiangBiang Milestone 3</title>
+<!--
+  SET-UP FILE. Teammates: you don't need to touch this. Edit slides.md, save, press F5.
+  Layout helpers you can use in slides.md are listed at the top of slides.md.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Rethink+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+:root{
+  --blue:#1b72cf; --blue-d:#155ca8; --navy:#0f2440; --bg:#eaf4ff; --pale:#cfe4fb;
+  --mint:#8ee6da; --white:#fff; --amber:#ffb020; --muted:#4a5f7a;
+  --hf:'Bricolage Grotesque',system-ui,sans-serif; --bf:'Rethink Sans',system-ui,sans-serif;
+}
+html,body{background:var(--bg);}
+.reveal{font-family:var(--bf);color:var(--navy);font-size:36px;}
+.reveal .slides{text-align:left;}
+.reveal .slides section{height:100%;padding:0 !important;box-sizing:border-box;}
+.reveal .slides>section{background:var(--bg);}
+.reveal h1,.reveal h2,.reveal h3{font-family:var(--hf);font-weight:800;letter-spacing:-.02em;text-transform:none;color:var(--navy);margin:0;}
+.reveal h3{font-size:1.05em;font-weight:600;margin:0 0 .3em;}
+.reveal p{margin:0 0 .5em;line-height:1.3;}
+.reveal ul,.reveal ol{margin:0 0 .4em 1.1em;}
+.reveal li{margin:.15em 0;line-height:1.28;}
+.reveal strong{color:var(--blue-d);}
+.reveal a{color:var(--blue);}
+.reveal img{margin:0;max-width:100%;max-height:100%;border-radius:14px;}
+.reveal small,.src{font-size:.6em;color:var(--muted);}
+.reveal mark{background:linear-gradient(transparent 55%,var(--mint) 55%);color:inherit;padding:0 .1em;}
+.reveal table{font-size:.72em;border-collapse:separate;border-spacing:0;width:100%;background:var(--white);border-radius:14px;overflow:hidden;margin:0;}
+.reveal th{background:var(--blue);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.78em;padding:.55em .7em;border:0;}
+.reveal td{padding:.45em .7em;border:0;border-top:1px solid var(--pale);vertical-align:top;}
+.reveal tr:nth-child(even) td{background:#f3f8ff;}
+
+/* content area */
+.reveal .body{position:absolute;left:80px;right:80px;top:265px;bottom:100px;display:flex;flex-direction:column;gap:22px;}
+.reveal .body>*{margin:0;}
+.reveal .body>.cols,.reveal .body>.fit,.reveal .body>.board{flex:1;min-height:0;}
+/* BAND: blue strip on top with "04 — Title" */
+.reveal section.band .head{position:absolute;left:0;right:0;top:0;height:220px;background:var(--blue);display:flex;align-items:center;padding:0 80px;gap:36px;}
+.reveal section.band .head h2{color:#fff;font-size:2.4em;line-height:1;}
+.reveal .num{font-family:var(--hf);font-weight:800;color:#fff;font-size:1.25em;white-space:nowrap;display:flex;align-items:center;gap:22px;}
+.reveal .num::after{content:"";width:58px;height:5px;background:#fff;display:inline-block;}
+/* PANEL: blue left panel with big title */
+.reveal section.panel .head{position:absolute;left:0;top:0;bottom:0;width:620px;background:var(--blue);padding:90px 70px;box-sizing:border-box;}
+.reveal section.panel .head .num{margin-bottom:28px;}
+.reveal section.panel .head h2{color:#fff;font-size:2.9em;line-height:1.02;}
+.reveal section.panel .head p{color:#fff;font-weight:700;font-size:.95em;margin-top:1em;}
+.reveal section.panel .body{left:700px;top:90px;}
+/* TITLE */
+.reveal section.title .head{position:absolute;left:0;top:0;bottom:0;width:860px;background:var(--blue);padding:80px 70px;box-sizing:border-box;}
+.reveal section.title h1{color:#fff;font-size:4em;line-height:.95;margin:.25em 0 .3em;}
+.reveal section.title .head p{color:#fff;font-weight:700;}
+.reveal section.title .head h3{color:#fff;}
+.reveal section.title .body{left:900px;top:60px;bottom:100px;right:60px;}
+/* doodle bottle (top right on band slides) */
+.reveal section.band::after{content:"";position:absolute;right:120px;top:30px;width:110px;height:250px;transform:rotate(-14deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 140'%3E%3Crect x='19' y='2' width='22' height='14' rx='5' fill='%231b72cf'/%3E%3Crect x='8' y='12' width='44' height='124' rx='20' fill='%23155ca8'/%3E%3Crect x='4' y='10' width='44' height='124' rx='20' fill='%23a5cdfc'/%3E%3Crect x='14' y='30' width='6' height='36' rx='3' fill='%23fff'/%3E%3Ccircle cx='17' cy='76' r='3.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain;}
+.reveal section.nodoodle::after{display:none;}
+/* footer */
+.reveal .foot{position:absolute;left:80px;right:80px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.12em;font-size:.55em;color:var(--navy);}
+.reveal .dots{display:flex;gap:10px;}
+.reveal .dots i{width:12px;height:12px;border-radius:50%;background:var(--pale);display:block;}
+.reveal .dots i.on{background:var(--blue);}
+.reveal section.title .foot,.reveal section.panel .foot{color:var(--navy);}
+.reveal section.title .foot span:first-child,.reveal section.panel .foot span:first-child{color:#fff;}
+
+/* helpers used from slides.md */
+.reveal .cols{display:flex;gap:32px;height:100%;}
+.reveal .cols>div{flex:1;min-width:0;}
+.reveal .cols.w2-1>div:first-child{flex:2;}
+.reveal .cols.w1-2>div:last-child{flex:2;}
+.reveal .card{background:var(--white);border-radius:18px;padding:22px 26px;box-sizing:border-box;}
+.reveal .cols.cards>div{background:var(--white);border-radius:18px;padding:22px 26px;}
+.reveal .card.side{border-left:12px solid var(--blue);}
+.reveal .big{font-family:var(--hf);font-weight:800;font-size:2.6em;color:var(--blue);line-height:1;margin-bottom:.15em;}
+.reveal .stats{display:flex;gap:26px;}
+.reveal .stats>div{flex:1;background:var(--white);border-radius:18px;padding:22px 26px;}
+.reveal .stats p:first-child{font-family:var(--hf);font-weight:800;font-size:2.3em;color:var(--blue);line-height:1;}
+.reveal .badge{position:absolute;width:150px;height:150px;border-radius:50%;background:var(--mint);border:4px solid var(--navy);display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:700;font-size:.55em;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-12deg);z-index:5;line-height:1.2;padding:10px;box-sizing:border-box;}
+.reveal .ph{background:#fff4dc;border:2px dashed var(--amber);border-radius:8px;padding:0 .25em;color:#7a4b00;font-weight:600;}
+.reveal .ph-box{background:var(--pale);border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--blue);font-weight:700;letter-spacing:.08em;font-size:.6em;text-transform:uppercase;min-height:200px;height:100%;padding:12px;box-sizing:border-box;}
+.reveal .fit{height:100%;position:relative;}
+.reveal .fit p{height:100%;margin:0;}
+.reveal .fit img{width:100%;height:100%;object-fit:contain;background:#fff;}
+.reveal .small{font-size:.8em;}
+.reveal .cols>div>p:has(>img){height:100%;margin:0;}
+.reveal .cols>div>p>img{width:100%;height:100%;object-fit:contain;}
+.reveal p:has(>model-viewer){height:100%;margin:0;position:relative;}
+.reveal .cols.cards>div,.reveal .card,.reveal .cols>div:has(>p>img){overflow:hidden;}
+.reveal .tiny{font-size:.6em;}
+.reveal model-viewer{width:100%;height:100%;background:radial-gradient(circle at 50% 45%,#fff 0,#dcebfc 75%);border-radius:18px;--poster-color:transparent;}
+/* timeline (auto-animate) */
+.reveal .timeline ol{list-style:none;margin:0;padding:0;display:flex;gap:16px;}
+.reveal .timeline li{flex:1;background:var(--white);border-radius:16px;padding:16px 18px;font-size:.62em;color:var(--muted);border:3px solid transparent;}
+.reveal .timeline li:has(strong){background:var(--blue);color:#fff;transform:translateY(-10px);border-color:var(--navy);}
+.reveal .timeline li:has(strong) strong{color:#fff;}
+.reveal .timeline li.past{background:var(--pale);color:var(--navy);}
+/* storyboard */
+.reveal .board{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;height:100%;}
+.reveal .board>div{background:var(--white);border-radius:16px;padding:16px 20px;font-size:.7em;}
+.reveal .board>div p:first-child{font-family:var(--hf);font-weight:800;color:var(--blue);font-size:1.6em;margin:0;}
+.reveal .notes{display:none;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides" id="deck"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/markdown/markdown.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script>
+// 1) load slides.md (relative path, no cache so F5 always shows edits)
+// 2) expand the small ::: helpers into HTML, 3) hand it to reveal's markdown plugin
+const FOOTER = 'BIANGBIANG · MILESTONE 3';
+
+function expandHelpers(md){
+  const out=[], stack=[];
+  for (const line of md.split('\n')){
+    const open=line.match(/^:::\s*([\w\- ]+)\s*$/);
+    if (open){
+      const cls=open[1].trim(), isCols=/\b(cols|board|stats)\b/.test(cls);
+      stack.push(isCols);
+      out.push(`<div class="${cls}">${isCols?'<div>':''}`,'');
+    } else if (/^:::\s*$/.test(line) && stack.length){
+      out.push('', stack.pop()?'</div></div>':'</div>','');
+    } else if (/^\|\|\|\s*$/.test(line)){
+      out.push('','</div><div>','');
+    } else out.push(line);
+  }
+  return out.join('\n');
+}
+
+function decorate(){
+  const top=[...document.querySelectorAll('.reveal .slides>section')];
+  const main=top.filter(s=>!s.classList.contains('annex'));
+  // pages: consecutive slides with the same "NN —" number count as one page (e.g. the timeline steps)
+  const keyOf=s=>{const h=s.querySelector('h1,h2');const m=h&&h.textContent.match(/^\s*([0-9]{2})\s*[—–-]/);return m?m[1]:s;};
+  const keys=[]; main.forEach(s=>{const k=keyOf(s); if(keys[keys.length-1]!==k) keys.push(k);});
+  const pageOf=new Map(); {let p=-1,last; main.forEach(s=>{const k=keyOf(s); if(k!==last){p++;last=k;} pageOf.set(s,p);});}
+  top.forEach((s)=>{
+    const sec=s.querySelector('section')?null:s; // no vertical stacks used
+    if(!sec) return;
+    // split "## 04 — Title" into number + title; put heading block into .head
+    const h=sec.querySelector('h1,h2');
+    if(h && !sec.classList.contains('plain')){
+      const m=h.textContent.match(/^\s*([0-9]{2}|A\d+)\s*[—–-]\s*(.+)$/);
+      const head=document.createElement('div'); head.className='head';
+      if(m){ const n=document.createElement('div'); n.className='num'; n.textContent=m[1]; head.appendChild(n); h.textContent=m[2]; }
+      // move heading and anything before the first "body" marker (<hr> not used) — in panel/title also the following paragraph(s) marked .lead
+      // band: only the heading goes in the blue strip.
+      // panel + title: everything before the first ::: block goes in the blue panel
+      if(sec.classList.contains('panel')||sec.classList.contains('title')){
+        for(const n of [...sec.childNodes]){
+          if(n.nodeType===3){ if(!n.textContent.trim()){ n.remove(); continue; } break; }
+          if(n.nodeType===8){ n.remove(); continue; }
+          if(n.nodeType!==1 || n.tagName==='DIV' || n.tagName==='ASIDE') break;
+          head.appendChild(n);
+        }
+      } else head.appendChild(h);
+      const body=document.createElement('div'); body.className='body';
+      while(sec.firstChild){ if(sec.firstChild.nodeType===1 && sec.firstChild.matches('aside.notes')) break; body.appendChild(sec.firstChild); }
+      const notes=sec.querySelector('aside.notes');
+      sec.prepend(head); sec.insertBefore(body, notes||null);
+    }
+    // [TBC ...] placeholders -> highlighted
+    sec.querySelectorAll('.body p, .body li, .body td, .body h3, .body div, .head p').forEach(el=>{
+      if(el.children.length===0 || el.matches('p,li,td,h3'))
+        el.innerHTML=el.innerHTML.replace(/\[TBC[^\]]*\]/g,m=>`<span class="ph">${m}</span>`);
+    });
+    // ::: build -> list items appear one by one
+    sec.querySelectorAll('.build li, .build>div>div, .build>p').forEach(li=>li.classList.add('fragment'));
+    // timeline items get ids so auto-animate can match them
+    sec.querySelectorAll('.timeline li').forEach((li,i)=>li.setAttribute('data-id','tl'+i));
+    // footer
+    const isAnnex=sec.classList.contains('annex');
+    const idx=pageOf.has(sec)?pageOf.get(sec):-1, total=keys.length;
+    const foot=document.createElement('div'); foot.className='foot';
+    const label = isAnnex ? (h&&sec.querySelector('.num')?sec.querySelector('.num').textContent:'ANNEX') : `${String(idx+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
+    const dots = isAnnex ? '' : keys.map((_,i)=>`<i class="${i===idx?'on':''}"></i>`).join('');
+    foot.innerHTML=`<span>${FOOTER}</span><span class="dots">${dots}</span><span>${label}</span>`;
+    sec.appendChild(foot);
+  });
+}
+
+fetch('slides.md',{cache:'no-store'}).then(r=>r.text()).then(md=>{
+  const sec=document.createElement('section');
+  sec.setAttribute('data-markdown','');
+  sec.setAttribute('data-separator','^\\n---\\n');
+  sec.setAttribute('data-separator-notes','^Note:');
+  const ta=document.createElement('textarea'); ta.setAttribute('data-template','');
+  ta.textContent=expandHelpers(md.replace(/\r\n/g,'\n'));
+  sec.appendChild(ta);
+  document.getElementById('deck').appendChild(sec);
+  Reveal.initialize({
+    width:1920,height:1080,margin:0,minScale:.1,maxScale:3,
+    hash:true,center:false,controls:true,progress:true,slideNumber:false,
+    transition:'fade',transitionSpeed:'fast',autoAnimateDuration:.7,
+    plugins:[RevealMarkdown,RevealNotes]
+  });
+  Reveal.on('ready',()=>{ decorate(); Reveal.layout(); Reveal.sync(); });
+});
+</script>
+</body>
+</html>
