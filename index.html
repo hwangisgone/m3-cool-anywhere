@@ -191,7 +191,7 @@ function decorate(){
   });
 }
 
-fetch('slides.md',{cache:'no-store'}).then(r=>r.text()).then(md=>{
+fetch(new URLSearchParams(location.search).get('md')||'slides.md',{cache:'no-store'}).then(r=>r.text()).then(md=>{
   const sec=document.createElement('section');
   sec.setAttribute('data-markdown','');
   sec.setAttribute('data-separator','^\\n---\\n');
