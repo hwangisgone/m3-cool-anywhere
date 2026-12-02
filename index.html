@@ -40,18 +40,18 @@ html,body{background:var(--bg);}
 .reveal tr:nth-child(even) td{background:#f3f8ff;}
 
 /* content area */
-.reveal .body{position:absolute;left:80px;right:80px;top:265px;bottom:100px;display:flex;flex-direction:column;gap:22px;}
+.reveal .body{position:absolute;left:80px;right:80px;top:240px;bottom:100px;display:flex;flex-direction:column;gap:22px;}
 .reveal .body>*{margin:0;}
 .reveal .body>.cols,.reveal .body>.fit,.reveal .body>.board{flex:1;min-height:0;}
 /* BAND: blue strip on top with "04 — Title" */
-.reveal section.band .head{position:absolute;left:0;right:0;top:0;height:220px;background:var(--blue);display:flex;align-items:center;padding:0 80px;gap:36px;}
-.reveal section.band .head h2{color:#fff;font-size:2.4em;line-height:1;}
+.reveal section.band .head{position:absolute;left:0;right:0;top:0;height:200px;background:var(--blue);display:flex;align-items:center;padding:0 300px 0 80px;gap:36px;}
+.reveal section.band .head h2{color:#fff;font-size:2em;line-height:1.05;}
 .reveal .num{font-family:var(--hf);font-weight:800;color:#fff;font-size:1.25em;white-space:nowrap;display:flex;align-items:center;gap:22px;}
 .reveal .num::after{content:"";width:58px;height:5px;background:#fff;display:inline-block;}
 /* PANEL: blue left panel with big title */
 .reveal section.panel .head{position:absolute;left:0;top:0;bottom:0;width:620px;background:var(--blue);padding:90px 70px;box-sizing:border-box;}
 .reveal section.panel .head .num{margin-bottom:28px;}
-.reveal section.panel .head h2{color:#fff;font-size:2.9em;line-height:1.02;}
+.reveal section.panel .head h2{color:#fff;font-size:2.3em;line-height:1.02;overflow-wrap:break-word;}
 .reveal section.panel .head p{color:#fff;font-weight:700;font-size:.95em;margin-top:1em;}
 .reveal section.panel .body{left:700px;top:90px;}
 /* TITLE */
@@ -61,7 +61,7 @@ html,body{background:var(--bg);}
 .reveal section.title .head h3{color:#fff;}
 .reveal section.title .body{left:900px;top:60px;bottom:100px;right:60px;}
 /* doodle bottle (top right on band slides) */
-.reveal section.band::after{content:"";position:absolute;right:120px;top:30px;width:110px;height:250px;transform:rotate(-14deg);
+.reveal section.band::after{content:"";position:absolute;right:120px;top:20px;width:95px;height:215px;transform:rotate(-14deg);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 140'%3E%3Crect x='19' y='2' width='22' height='14' rx='5' fill='%231b72cf'/%3E%3Crect x='8' y='12' width='44' height='124' rx='20' fill='%23155ca8'/%3E%3Crect x='4' y='10' width='44' height='124' rx='20' fill='%23a5cdfc'/%3E%3Crect x='14' y='30' width='6' height='36' rx='3' fill='%23fff'/%3E%3Ccircle cx='17' cy='76' r='3.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain;}
 .reveal section.nodoodle::after{display:none;}
 /* footer */
@@ -109,6 +109,67 @@ html,body{background:var(--bg);}
 .reveal .board>div{background:var(--white);border-radius:16px;padding:16px 20px;font-size:.7em;}
 .reveal .board>div p:first-child{font-family:var(--hf);font-weight:800;color:var(--blue);font-size:1.6em;margin:0;}
 .reveal .notes{display:none;}
+
+/* ===== extra layouts (see SYNTAX.md) ===== */
+.reveal .cols.w3-2>div:first-child{flex:1.5;}
+.reveal .cols.w2-3>div:last-child{flex:1.5;}
+/* the chosen / most important card */
+.reveal .card.win,.reveal .cols.cards>div.win{background:var(--blue);color:#fff;}
+.reveal .card.win h3,.reveal .card.win strong,.reveal .card.win .big{color:#fff;}
+/* hero number: first tile twice as wide, bigger number */
+.reveal .stats.hero>div:first-child{flex:2;}
+.reveal .stats.hero>div:first-child p:first-child{font-size:3.6em;}
+/* open-space quote (no box) */
+.reveal .quote{position:relative;padding:20px 0 0 190px;max-width:1500px;}
+.reveal .quote::before{content:"\201C";position:absolute;left:0;top:-30px;font-family:var(--hf);font-weight:800;font-size:230px;line-height:1;color:var(--mint);}
+.reveal .quote p:first-child{font-family:var(--hf);font-weight:600;font-size:1.45em;line-height:1.2;letter-spacing:-.01em;}
+.reveal .quote p:last-child:not(:first-child){color:var(--muted);font-size:.75em;}
+/* BLEED: picture or model fills the slide, title sits in a blue bar at the bottom */
+.reveal section.bleed .head{position:absolute;left:0;right:0;top:auto;bottom:0;height:190px;background:var(--blue);display:flex;align-items:center;gap:36px;padding:0 300px 50px 80px;box-sizing:border-box;}
+.reveal section.bleed .head h2{color:#fff;font-size:1.8em;line-height:1.05;}
+.reveal section.bleed .body{left:0;right:0;top:0;bottom:190px;gap:0;}
+.reveal section.bleed .body>.fit,.reveal section.bleed .body>p{flex:1;min-height:0;}
+.reveal section.bleed .fit img,.reveal section.bleed img{object-fit:cover;border-radius:0;background:none;width:100%;height:100%;}
+.reveal section.bleed model-viewer{border-radius:0;}
+.reveal section.bleed::after{display:none;}
+.reveal section.bleed .foot,.reveal section.bleed .foot span{color:#fff;}
+.reveal section.bleed .dots i{background:rgba(255,255,255,.35);}
+.reveal section.bleed .dots i.on{background:#fff;}
+
+/* stacked blocks inside a column get a gap; mark stays readable on blue cards */
+.reveal .cols>div>div+div,.reveal .cols>div>table+div,.reveal .cols>div>div+table{margin-top:18px;}
+/* a picture box or picture stacked under other blocks takes only the space that is left */
+.reveal .cols>div:has(>div+.ph-box),.reveal .cols>div:has(>div+.fit){display:flex;flex-direction:column;}
+.reveal .cols>div>div+.ph-box,.reveal .cols>div>div+.fit{flex:1;height:auto;min-height:0;}
+.reveal .body>.card,.reveal .body>.stats,.reveal .body>table{flex-shrink:0;}
+.reveal .card.win mark{color:var(--navy);}
+.reveal .card.win a{color:#fff;}
+/* a plain picture line directly in the content area (e.g. a diagram) keeps its own height */
+.reveal .body>p:has(>img){flex:0 0 auto;margin:0;}
+.reveal .body>p>img{display:block;max-height:300px;width:auto;margin:0 auto;}
+
+/* ===== CARD STYLE SWITCH: rounded (default) or crystal =====
+   Set it in slides.md with a line  <!-- cards: crystal -->  or open index.html?cards=crystal.
+   Press K while presenting to flip between the two. */
+html[data-cards="crystal"]{--cut:26px;}
+html[data-cards="crystal"] .reveal .card,
+html[data-cards="crystal"] .reveal .cols.cards>div,
+html[data-cards="crystal"] .reveal .stats>div,
+html[data-cards="crystal"] .reveal .board>div,
+html[data-cards="crystal"] .reveal .timeline li,
+html[data-cards="crystal"] .reveal .ph-box,
+html[data-cards="crystal"] .reveal table,
+html[data-cards="crystal"] .reveal img,
+html[data-cards="crystal"] .reveal model-viewer{
+  border-radius:0;
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+}
+html[data-cards="crystal"] .reveal .timeline li{--cut:16px;}
+html[data-cards="crystal"] .reveal .card.side{border-left:0;box-shadow:inset 12px 0 0 var(--blue);}
+html[data-cards="crystal"] .reveal .badge{border:0;border-radius:0;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);}
+html[data-cards="crystal"] .reveal .dots i{border-radius:0;transform:rotate(45deg) scale(.85);}
+html[data-cards="crystal"] .reveal section.bleed img,
+html[data-cards="crystal"] .reveal section.bleed model-viewer{clip-path:none;}
 </style>
 </head>
 <body>
@@ -121,6 +182,13 @@ html,body{background:var(--bg);}
 // 1) load slides.md (relative path, no cache so F5 always shows edits)
 // 2) expand the small ::: helpers into HTML, 3) hand it to reveal's markdown plugin
 const FOOTER = 'BIANGBIANG · MILESTONE 3';
+
+// card style: ?cards=crystal in the address, else a line "<!-- cards: crystal -->" in slides.md, else rounded
+function setCards(md){
+  const q=new URLSearchParams(location.search).get('cards');
+  const m=md.match(/<!--\s*cards:\s*(crystal|rounded)\s*-->/i);
+  document.documentElement.dataset.cards=(q||(m&&m[1])||'rounded').toLowerCase();
+}
 
 function expandHelpers(md){
   const out=[], stack=[];
@@ -192,6 +260,7 @@ function decorate(){
 }
 
 fetch(new URLSearchParams(location.search).get('md')||'slides.md',{cache:'no-store'}).then(r=>r.text()).then(md=>{
+  setCards(md);
   const sec=document.createElement('section');
   sec.setAttribute('data-markdown','');
   sec.setAttribute('data-separator','^\\n---\\n');
@@ -207,6 +276,8 @@ fetch(new URLSearchParams(location.search).get('md')||'slides.md',{cache:'no-sto
     plugins:[RevealMarkdown,RevealNotes]
   });
   Reveal.on('ready',()=>{ decorate(); Reveal.layout(); Reveal.sync(); });
+  // K flips rounded <-> crystal cards while presenting
+  Reveal.addKeyBinding({keyCode:75,key:'K',description:'Switch card style'},()=>{const h=document.documentElement;h.dataset.cards=h.dataset.cards==='crystal'?'rounded':'crystal';});
 });
 </script>
 </body>
