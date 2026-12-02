@@ -379,13 +379,13 @@ Note: Between v1 and v2: cooling sticks, dropped (felt unsafe, cold for far less
 :::
 |||
 ::: fit cover
-![Printed v8, open](assets/testing/v8_upclose.jpg)
+![Printed v8, open](assets/testing/demo_vid.mp4)
 :::
 ::: card small win
 ### v8
 **Customer asked:** should be easy to carry
 
-**Changed:** added a lock; will redesign next
+**Changed:** added a lock, will redesign to prevent leaking next
 :::
 :::
 
