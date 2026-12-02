@@ -379,7 +379,7 @@ Note: Between v1 and v2: cooling sticks, dropped (felt unsafe, cold for far less
 :::
 |||
 ::: fit cover
-![Printed v8, open](assets/testing/demo_vid.mp4)
+![Printed v8, open](assets/testing/v8.jpg)
 :::
 ::: card small win
 ### v8
