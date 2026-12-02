@@ -11,10 +11,15 @@ HOW TO EDIT (save, then press F5 in the browser)
            ::: stats (number tiles, split with |||)   ::: build (items appear one by one)
            ::: board (storyboard grid, split with |||)   ::: fit (image fills the space)   ::: ph-box (empty picture box)
            New: cols w3-2 (60/40)  card win (blue, chosen)  stats hero (one big number)  quote  slide class "bleed" (full picture)
+           Labels on a 3D model: copy the hs buttons on slide 03 (r = text right, l = text left)
            Close every block with a line :::
 - [TBC: ...] shows as an orange box. Replace it with the real fact before presenting.
 - Lines starting with Note: are speaker notes (press S).
 - Images go in assets/ and are written as ![](assets/name.png)
+- Decoration: <span class="rubric">1 · Prototype</span> is the small label on top. Add it after the heading.
+  <div class="decor bob pop" style="left:560px;bottom:115px;width:120px;rotate:-8deg"><img src="assets/decor/v10-jacket-doodle.svg" alt=""></div> is a free-placed doodle.
+- Photos with the blue shadow: ::: fit hard-shadow
+- Charts: <div class="chart" data-chart="cooling"></div>; the numbers are in charts.js
 - What is still missing, and the file names to use, is in TODO.md
 -->
 
@@ -32,17 +37,22 @@ Tran Hai Anh<br>
 Dang Viet Hoang<br>
 
 ::: fit
-<model-viewer src="assets/v8-final-assembled.glb" alt="CoolAnywhere jacket, v8" auto-rotate rotation-per-second="25deg" camera-controls disable-zoom shadow-intensity="1" exposure="1.1" camera-orbit="30deg 70deg 150%"></model-viewer>
-<span class="badge" style="right:40px;top:30px">4 paid deposits</span>
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb" alt="CoolAnywhere jacket, v8" auto-rotate rotation-per-second="25deg" camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 70deg 150%"></model-viewer>
+<span class="badge" style="right:40px;top:30px">3 paid deposits</span>
 :::
 
-Note: Opening line: "Last time you asked whether this could work. Today it's printed, measured, and four people have paid a deposit."
+Note: Opening line: "Last time you asked whether this could work. Today it's printed, measured, and three people have paid a deposit."
 
 ---
 
 <!-- .slide: class="panel" -->
 ## 01 — The problem, and what changed
 Sports players' water goes warm in the first hour, and refills come out warm too.
+
+<span class="rubric">0 · Problem</span>
+
+<div class="decor bob pop" style="left:560px;bottom:115px;width:120px;rotate:-8deg"><img src="assets/decor/v10-jacket-doodle.svg" alt=""></div>
+
 
 ::: card side
 How might we keep drinking water **refreshingly cool** for sports players through **multi-hour sessions and refills**, without relying on venue dispensers?
@@ -62,220 +72,358 @@ have no dispenser, or a far one
 |---|---|
 | Main worry: technical feasibility | Built a **printed prototype** and measured it |
 | <mark>Too heavy or bulky</mark>: #1 reason not to buy | Slim 65 mm jacket; weight target ≤ 700 g |
-| Price named: **S$10–30** | **S$29** jacket only, S$39 with bottle |
-| Pre-freezing is the biggest hassle (5 of 9) | Cartridge chain lies flat in the freezer |
-| A buyer doesn't want sticks in the drink | Dropped the sticks; cartridges stay outside |
+| Price named: **S$10–40** | **S$29** jacket only, **S$39** with bottle |
 
 <p class="src">Stats: Round 1 survey, 21 sports players. Reasons, price, hassle: Round 3 pre-order survey, 9 people. V1 was S$49, pre-order S$39.</p>
 
-Note: Also tested cooling gel and an ice bag to learn what keeps water cold, and many prints failed on the way (annex A10).
+Note: Also compared two cooling gels (T3), and many prints failed on the way (annex A10).
 
 ---
 
 <!-- .slide: class="band" -->
-## 02 — Prototype: v8, a printed jacket that opens at the top
+## 02 — v8: a printed jacket that opens on top
 
-::: cols w2-3
+<span class="rubric">1 · Prototype</span>
+
+::: cols w1-2
 ::: fit
-<model-viewer src="assets/v8-final-assembled.glb" alt="Assembled v8 jacket" auto-rotate camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 65deg auto"></model-viewer>
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb" alt="Assembled v8 jacket" auto-rotate camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 65deg auto"></model-viewer>
+:::
+|||
+::: fit hard-shadow
+![Printed shell and cartridges](assets/testing/T4-fit-shell.jpg)
 :::
 |||
 ::: card win small
 ### Technical
-6 frozen cartridges, pressed onto the bottle by leaf springs. Foam against the outer shell keeps the cold in.
+Leaf springs press 6 cartridges on; foam keeps the cold in
 :::
 ::: card small
-### Interaction
-Freeze overnight → swing the half domes open → cartridges and bottle in → close by hand → slide the gem knob to lock → carry
+### Interaction and system
+Freeze → open the half domes → cartridges and bottle in → close, slide the knob → carry → refreeze
 :::
 ::: card small
 ### Material
-**PETG** cartridges: tough when frozen · **PLA** shell and clips: light, fast to print · **Water gel**: can't slosh
+**PETG** cartridges: tough when frozen · **PLA** shell: fast to print · **Water gel, no salt**: gentler on the cartridges
 :::
 ::: card small
 ### Aesthetic
-**Crystal** facets · **off-white** reflects the sun · **ice-blue** cartridges say "cold"
+**Crystal** facets · **off-white** reflects the sun · **ice-blue**: cold
 :::
 :::
 
-Note: Pass the printed prototype around. Unlocked, pulling the bottle up pushes the halves about 9 degrees apart; they close by hand, no spring. Locked, lifting the bottle lifts the whole jacket.
+<p class="src">Left: v8 model (colours and lines stylised), without hinge, lock and clips. Right: printed shell and cartridges during the fit test (T4).</p>
+
+Note: Say it plainly: buyers decided from pictures and renders; so far one buyer has tried the printed jacket, and found it heavy. Unlocked, pulling the bottle up pushes the halves about 9 degrees apart; they close by hand, no spring. Locked, lifting the bottle lifts the whole jacket, but only when the parts are glued (T5): say so if asked.
 
 ---
 
 <!-- .slide: class="band" -->
-## 03 — Prototype: every key dimension has a reason
+## 03 — About 14 cm wide and 18 cm tall
 
-::: cols w1-2
+<span class="rubric">1 · Prototype</span>
+
+::: cols w2-3
 ::: fit
-<model-viewer src="assets/v8-final-exploded.glb" alt="Exploded v8 jacket" auto-rotate camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 75deg auto"></model-viewer>
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb" alt="v8 jacket with its size" camera-controls disable-zoom shadow-intensity="1" interaction-prompt="none" camera-orbit="0deg 78deg auto">
+<button class="hs r" slot="hotspot-1" data-position="0.03 0.15 0.062" data-normal="0 0 1"><span>18 cm tall</span></button>
+<button class="hs r" slot="hotspot-2" data-position="0.02 0.06 0.066" data-normal="0 0 1"><span>14 cm wide</span></button>
+</model-viewer>
 :::
 |||
-| Dimension | Value | Why |
+<div class="scale"><div><i class="a4"></i><b>A4 paper</b><span>21 × 30 cm</span></div><div><i class="jacket"></i><b>Jacket</b><span>14 × 18 cm</span></div><div><i class="bottle"></i><b>500 mL bottle</b><span>6.5 × 20.5 cm</span></div></div>
+:::
+
+<p class="src">Drawn to scale. Jacket without the hinge and lock parts; 3D colours and lines stylised. Every dimension and its reason: A18.</p>
+
+---
+
+<!-- .slide: class="band" -->
+## 04 — Swirled: 14.3 °C in 15 minutes
+
+<span class="rubric">2 · Testing and iteration</span>
+
+::: cols w2-1
+::: fit
+<div class="chart" data-chart="cooling" role="img" aria-label="Water temperature by minute, measured and model"></div>
+:::
+|||
+::: fit hard-shadow
+![T1: water and cartridge temperature](assets/testing/T1-temperature.jpg)
+:::
+|||
+::: card win
+### <mark>Swirl it</mark>
+**T1** swirled: 14.3 °C in **15 min**
+
+**T2** not swirled: 15 °C in about **30 min**
+:::
+::: card
+Goal met: ≤ 15 °C in 15 min
+:::
+:::
+
+<p class="src">Measured 30 Nov, v8, 5 cartridges. Hours of cold are still a model (≈ 5.7 h). Detail: A8. All tests: A14, A15.</p>
+
+---
+
+<!-- .slide: class="band" -->
+## 04 — What failed, and what changes
+
+<span class="rubric">2 · Testing and iteration</span>
+
+::: cols
+::: fit hard-shadow
+![T3: gel 1 at 6 minutes](assets/testing/T3-gel1.jpg)
+:::
+|||
+::: fit hard-shadow
+![T3: gel 2 at 18 minutes](assets/testing/T3-gel2.jpg)
+:::
+|||
+::: fit hard-shadow
+![T4: fitting the printed parts](assets/testing/T4-fit.jpg)
+:::
+:::
+
+| Test | Found | Next |
 |---|---|---|
-| Hole for the bottle | **67 mm** | 65 mm bottle + 1 mm each side |
-| Cartridge height | **142 mm** | Straight part of the bottle is 140–146 mm |
-| Cartridge depth | **19.6 mm** | Model: ≈ 5.7 h at or below 15 °C; 15 mm gives 3.6 h |
-| Face toward bottle | **1.2 mm + 3 ribs** | Thin for heat flow; ribs stop it bulging when frozen |
-| Facet skin | **0.8 mm** | Two print lines; traps air as insulation |
-| Pin hole | **4.3 mm for a 4.0 mm pin** | 0.15 mm play: fixed the wobble of the first prints |
-| Width across corners | **141.6 mm** | Slim 65 mm version, after "too bulky" feedback |
-| Half domes open | **about 9° apart** | Enough for the bottle to come out |
-:::
+| **T3** Two gels, 40 mL in about 180 mL of water | From 28 °C: blue gel 12.9 °C in 6 min, white gel 19.2 °C in 18 min | <mark>Blue gel chosen</mark> |
+| **T5, T6** Lock, bottle in and out | Both work, but **only when glued** | Redesign the joints |
+| **T7** Cartridges on the core | About 1 mm gap; frozen, they expand and don't fit | Leave room for freezing |
+| **T8** Leak | Leaks at the clip hole, probably a print problem | Redesign the hole, test again |
 
-<p class="src">3D model: v8 shell, 6 cartridges and the two half domes. Hinge, lock and clips not shown.</p>
-
----
-
-<!-- .slide: class="band" -->
-## 04 — Does it work? Measured: 15.5 °C in 20 minutes
-
-::: cols w3-2
-::: fit
-![Water temperature, measured and model](assets/chart-cooling-time.svg)
-:::
-|||
-::: card win small
-### Close to the model
-Water dropped **13.1 °C in 20 min**; the model said 14.0 °C, with one more cartridge and a warmer start.
-:::
-::: card small
-### What we learned
-- <mark>Swirl it:</mark> unswirled, the top stays at 24–25 °C
-- It missed our goal of 15 °C in 15 min (18.8 °C)
-- Hours of cold are still a **model**: ≈ 5.7 h
-:::
-::: ph-box
-[TBC: testing photo]
-:::
-:::
-
-<p class="src">Measured 30 Nov, v8, 500 mL bottle, 5 filled cartridges, water swirled. Model: 30 °C water, 32 °C outside. Larger gap mid-test: 2.7 °C at 10 min. Detail: A8.</p>
+<p class="src">Left to right: T3 blue gel, T3 white gel, T4 fitting the parts. We redesign while the parts are on their way. All tests: A14, A15.</p>
 
 ---
 
 <!-- .slide: class="panel" -->
-## 05 — Four buyers, four changes
-Real deposits, and every buyer was asked "what would you change?"
+## 05 — Buy-in
 
-::: stats hero
-<p>4</p>
+<span class="rubric">2 · Testing and iteration</span>
 
-paid deposits of S$5 (goal 5: one more to go)
-|||
-<p>S$20</p>
+<div class="decor bob pop" style="left:560px;bottom:115px;width:120px;rotate:-8deg"><img src="assets/decor/v10-jacket-doodle.svg" alt=""></div>
 
-collected by PayNow
+::: card panel-card
+#### What this doesn't tell us yet
+- 9 survey answers, all from our round 1 list
+- One buyer has tried the printed jacket: "heavy"
+- 3 deposits out of our goal of 5
 :::
 
-| # | Buyer asked | What we changed |
-|---|---|---|
-| 1 | **B3:** might be too bulky | Slim 65 mm jacket (141.6 mm wide) |
-| 2 | **B1:** don't twist the cap every time | Two half domes swing open, no cap |
-| 3 | **B2:** fears leaking | Sealed cartridges; leak test on every unit |
-| 4 | **B4:** nothing put in the drink | Dropped the sticks for a jacket |
-| 5 | **Survey:** price | Jacket-only option at S$29 |
+<div class="hero-line"><div><h3><mark>3 deposits</mark></h3><h4>S$15 collected</h4></div><p>Pre-order price S$39, fixed deposit S$5</p></div>
 
-<p class="src">In priority order (impact × ease). All four deposits are for the S$39 jacket + bottle. Survey: Round 3, 9 people. Feedback log: A6. Payment proof: A7.</p>
-
----
-
-<!-- .slide: class="band" -->
-## 06 — Iteration: each version fixed a real problem
-
-::: cols w2-1
-| Version | Problem found | What we did |
-|---|---|---|
-| **v1** · 2 Nov | Water warm in an hour | Bottle, jacket and packs as one set |
-| **Detour** · 16–24 Nov | v1 too heavy, bulky, expensive | Steel sticks; dropped: felt unsafe, short cold time |
-| **v2–v3** | Sticks in the drink | Jacket around the bottle; first crystal look |
-| **v4** | Loose cartridges, gaps | Hinged chain, leaf springs, first full CAD |
-| **v5–v6** | Hard to print and assemble | Snap-on clips, looser thread, reshaped hinge |
-| **v7** · 27–28 Nov | Slow cooling, wobble, bulky | Thin face + ribs, snug holes, slim; mini to test tops |
-| **v8** · by 1 Dec | Flaps fell through, cap misaligned, core came out | <mark>Hinged half domes</mark>, gem lock, one-piece core and shell |
+::: cols
+::: fit
+![Payment 1, PayNow S$5](assets/payment-1.png)
+:::
+<p class="cap">PayNow · S$5</p>
 |||
 ::: fit
-![v1 design](assets/v1.4-design.jpeg)
+![Payment 2, bank transfer 100,000 VND](assets/payment-2.png)
 :::
+<p class="cap">Bank transfer · ≈ S$5</p>
+|||
+::: fit
+![Payment 3, PayNow S$5](assets/payment-3.jpeg)
 :::
-
-<p class="src">Right: v1. A resizable version (wider opening, handle, no lock) is still being developed. Earlier prints: A10.</p>
+<p class="cap">PayNow · S$5</p>
+:::
 
 ---
 
 <!-- .slide: class="band" -->
-## 07 — Sales: who we sell to, and where
+## 05 — What they asked us to change
 
-::: cols w2-3
+<span class="rubric">2 · Testing and iteration</span>
+
+::: board roomy
+<p>1 · Too bulky, heavy</p>
+
+Slim 65 mm jacket; weigh it next (T11)
+|||
+<p>2 · Twisting the cap</p>
+
+Half domes swing open
+|||
+<p>3 · Leaking</p>
+
+Leak test found a leak: redesign (T8)
+|||
+<p>4 · Sticks in the drink</p>
+
+Jacket around the bottle
+|||
+<p>5 · Price</p>
+
+Jacket only at S$29
+|||
+<p>6 · Own bigger bottle</p>
+
+Resizable version, in development
+:::
+
+<p class="src">In priority order (impact × ease). They saw images and renders; one buyer also tried the print. Who said what: A6, A7.</p>
+
+---
+
+<!-- .slide: class="band" -->
+## 06 — Each version fixed a real problem
+
+<span class="rubric">2 · Testing and iteration</span>
+
+::: cols
+::: fit
+![v1 paper prototype](assets/v1.4-paper-proto.jpg)
+:::
 ::: card small
-### Target customer
-- Outdoor and court sports players in Singapore
-- A few times a week (16 of 21), 1–3 h sessions
-- Drinks 1 L or more (16 of 21)
-- Office worker or student; paid S$30 or less for a bottle (18 of 21)
+### v1
+Bottle, jacket and packs: too heavy and bulky
+:::
+|||
+::: fit
+![v3 look](assets/versions/v3.png)
+:::
+::: card small
+### v2–v3
+Jacket around your bottle; first crystal look
+:::
+|||
+::: fit
+![v4 model](assets/versions/v4.png)
+:::
+::: card small
+### v4
+Hinged cartridge chain with springs
+:::
+|||
+::: fit
+![v8 printed shell](assets/testing/T4-fit-shell.jpg)
 :::
 ::: card win small
+### v8
+Half domes, gem lock, one-piece core and shell
+:::
+:::
+
+<p class="src">Between v1 and v2: cooling sticks, dropped (felt unsafe). v5–v7: easier to print, faster cooling, slimmer. Every problem and fix: A17.</p>
+
+---
+
+<!-- .slide: class="band" -->
+## 07 — Who we sell to, and where
+
+<span class="rubric">3 · Sales and promo</span>
+
+::: cols
+::: card
+### Customer
+Court and outdoor sports players in Singapore, 1–3 h sessions, a few times a week (16 of 21)
+:::
+::: card win
 ### Channel
-**TikTok + Facebook**, posting since 30 Nov. Order by Google Form, PayNow deposit, hand-over in person.
+**TikTok + Facebook**
+
+Google Form, S$5 deposit, hand-over in person
+:::
+|||
+::: fit hard-shadow
+![TikTok video numbers on 2 Dec](assets/social/crop-tiktok-metrics.jpg)
 :::
 |||
 ::: stats
-<p>[TBC]</p>
+<p>407</p>
 
-reach / views
+video views
 |||
-<p>[TBC]</p>
+<p>4.9%</p>
 
-enquiries
-|||
-<p>[TBC]</p>
+engagement
+:::
+::: card
+### Data → plan
+1. <mark>Post video:</mark> pictures got 0 views
+2. Cut 60 s to 15–45 s
+3. Message commenters the form
 
-pre-orders from posts
-:::
-::: ph-box
-[TBC: channel screenshots]
-:::
-::: card small
-### Data → acquisition plan
-1. [TBC: best post, and why]
-2. [TBC: what we post more of]
-3. [TBC: sales target and how]
+<mark>0 pre-orders from posts</mark> so far
 :::
 :::
+
+<p class="src">Screenshots 2 Dec, 1 pm; engagement includes our own replies. Survey: Round 1, 21 players. Plan: A13. Evidence: A16.</p>
 
 ---
 
 <!-- .slide: class="band" -->
-## 08 — Promo: ice-cold, crystal, anywhere
+## 07 — What we sell
+
+<span class="rubric">3 · Sales and promo</span>
+
+::: cols w1-2
+::: fit
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-exploded.glb" alt="Jacket and spare cartridges" auto-rotate camera-controls disable-zoom shadow-intensity="1" camera-orbit="20deg 75deg auto"></model-viewer>
+:::
+|||
+::: stats
+<p>S$29</p>
+
+Jacket, for your own 65 mm bottle
+|||
+<p>S$39</p>
+
+Jacket + our 500 mL bottle
+:::
+::: stats
+<p>Spare set</p>
+
+6 extra cartridges for the next session: planned, price to set
+|||
+<p>Free</p>
+
+Replacement if a cartridge leaks
+:::
+:::
+
+<p class="src">A spare set costs us about S$4.45 (PETG, scrap, gel), so about S$9 would keep 50%. The resizable version is still being developed.</p>
+
+Note: All three deposits are for the S$39 set. The leak itself is being designed out (T8).
+
+---
+
+<!-- .slide: class="band" -->
+## 08 — Ice-cold, crystal, anywhere
+
+<span class="rubric">3 · Sales and promo</span>
 
 ::: board
-<p>1</p>
+<p>1 · 0–5 s</p>
 
 Hot court, 1 h in: the water is already warm.
 |||
-<p>2</p>
+<p>2 · 5–10 s</p>
 
 Night before: cartridges go in the freezer.
 |||
-<p>3</p>
+<p>3 · 10–15 s</p>
 
-Morning: swing the top open, drop the cartridges in.
+Cartridges and bottle in, close the halves, slide the knob to lock.
 |||
-<p>4</p>
+<p>4 · 15–20 s</p>
 
-Bottle in, close the halves, slide the knob to lock.
+Service: hand-over in person; used cartridges go back in the freezer.
 |||
-<p>5</p>
+<p>5 · 20–25 s</p>
 
-Mid-game: refill, drop it back in, swirl.
+Proof: refill, swirl. Measured 28.6 → 14.3 °C in 15 min.
 |||
-<p>6</p>
+<p>6 · 25–30 s</p>
 
 "Get yours": scan the QR, pay by PayNow.
 :::
 
 ::: cols
-::: ph-box
-[TBC: draft video]
+::: fit
+<video src="assets/social/promotional_video.mp4" poster="assets/social/video-still.jpg" controls playsinline preload="metadata"></video>
 :::
 |||
 ::: ph-box
@@ -291,102 +439,102 @@ Mid-game: refill, drop it back in, swirl.
 :::
 :::
 
+<p class="src">Left: video draft, 60 s (the jacket in it is a concept image, not v8). Storyboard times: planned 30 s cut.</p>
+
 ---
 
 <!-- .slide: class="band" -->
-## 09 — Making 5–50 units: printer time is the limit
+## 09 — Making 5–50 units: printer time limits
 
-::: cols small
+<span class="rubric">4 · Manufacturing</span>
+
+::: cols
 ::: card win
-### DFMA
-- **7 plates, 21.5 h, 512 g** per jacket
-- One fastener type: printed snap pins, no screws or glue
-- No supports on the shell
-- 5 jackets ≈ **107 printer-hours**
+### Make
+- **21.5 h** and 512 g per jacket
+- Printed snap pins; v8 needs glue (T5)
+- 5 jackets: **107 printer-hours**
 :::
 |||
 ::: card
-### Make, buy, materials
-**Print:** shell, top, cartridges, clips
-
-**Buy:** foam, gel powder, bottle
-
-Shopee, 2–5 days: we put <mark>lead time first</mark>
-
-Reusable, no battery, non-toxic gel
+### Buy
+- Foam, gel powder, bottle
+- <mark>Lead time first:</mark> 2–5 days
+- Reusable, no battery
 :::
 |||
 ::: card
-### Quality and risks
-- Every unit: 1 h leak test, lock check
-- 1 m drop test per batch
-- **Printer time:** two printers
-- **Cooling:** promise only what we measured
+### Check
+- Every unit: T5, T6, T8
+- Each batch: 1 m drop (T9)
+- **Redesign now:** leak, glue, frozen fit
 :::
 :::
 
-![Plan to the Gala](assets/gantt.svg)
+<div class="chart gantt" data-chart="gantt" role="img" aria-label="Plan to the Gala, 2 to 18 December"></div>
 
 <p class="src">Print times are sliced estimates (A9). BOM and supplier choice: A3. Risk register: A5.</p>
 
-Note: At about 3 jackets a week we can make the four paid units and little more before the Gala. Fulfilment: in person, PayNow balance on collection.
+Note: At about 3 jackets a week we can make the three paid units and one or two more before the Gala. Gel powder is in stock. Risks: printer time (two printers), cooling (promise only what we measured). Fulfilment: in person, PayNow balance on collection.
 
 ---
 
 <!-- .slide: class="band" -->
-## 10 — Unit economics: above 50% margin, before gel powder
+## 10 — Above 50% margin on both options
+
+<span class="rubric">5 · Unit economics</span>
 
 ::: cols
 ::: fit
-![Jacket unit cost breakdown](assets/chart-unit-cost.svg)
+<div class="chart" data-chart="cost" role="img" aria-label="Jacket unit cost breakdown, S$11.00"></div>
 :::
 |||
 | | Jacket only | Jacket + bottle |
 |---|---|---|
 | **Price** | **S$29** | **S$39** |
-| Unit cost | S$13.12 | S$18.57 |
-| Profit per unit | S$15.88 | S$20.43 |
-| **Gross margin** | **54.8%** | **52.4%** |
-| 50% margin needs cost under | S$14.50 | S$19.50 |
+| Unit cost | S$11.00 | S$16.45 |
+| Profit per unit | S$18.00 | S$22.55 |
+| **Gross margin** | **62.1%** | **57.8%** |
 
-::: card small
-- <mark>Every unit breaks even on its own</mark>: price covers the unit cost
-- **Payment:** PayNow, no fee; S$5 deposit, balance on hand-over
-- **Not priced yet:** gel powder; packaging is an estimate
+::: card
+<mark>Every unit breaks even on its own</mark>
 :::
 :::
 
-<p class="src">Model costs from sliced grams and Shopee prices, not receipts. Printer time and student labour not costed. Bottle: S$5.45. The survey named S$10–30; S$39 includes the bottle. Prototyping spend: A12.</p>
+<p class="src">Bottle: S$5.45. Cost breakdown: A3.</p>
+
+Note: Payment by PayNow, no fee: S$5 deposit, balance on hand-over. Fixed cost S$146.45 (prototyping + poster estimate) is back after 9 jackets or 7 sets (A12). Even with 30% scrap the jacket margin is 56.2%.
 
 ---
 
 <!-- .slide: class="band" -->
-## 11 — AI use: every output checked by printing or raw data
+## 11 — AI use: checked by printing or raw data
+
+<span class="rubric">6 · AI and ethics</span>
 
 ::: cols w3-2
-::: card win small
+::: card win
 ### How we checked it
 - Every CAD change: clash check, then **printed and tested**
-- Real AI errors found: thread clearance, blocked pin hole, hinge range, wobble
-- Survey numbers checked against the raw sheets
-- 2 of 3 Round 2 interviews matched a simulated script, so we don't count them
+- Surveys checked against the raw sheets
+- 2 of 3 Round 2 interviews matched a simulated script: not counted
 :::
 ::: card small
 ### Where we used it
-**Claude:** transcripts, thermal model, OpenSCAD CAD, plans, slides
-
-**ChatGPT:** concept images and renders
+**Claude:** transcripts, thermal model, CAD, plans, slides · **ChatGPT:** concept images · **Promo:** [TBC: which AI tool]
 :::
 |||
-::: card side small
+::: card side
 ### Ethics
-- **Authorship:** the team decided and tested
-- **Privacy:** names and phones removed
-- **Bias:** small samples, always labelled
-- **Safety:** nothing touches the drink but the bottle
-- **Environment:** reusable, no battery
+- **Authorship:** we decide and test
+- **Privacy:** names removed
+- **Bias:** small samples, one hands-on user
+- **Safety:** only the bottle touches the drink
+- **Environment:** reusable; failed prints are waste
 :::
 :::
+
+Note: Real AI errors found: thread clearance, blocked pin hole, hinge range, wobble. Each jacket takes 21.5 printer-hours.
 
 ---
 
@@ -394,21 +542,25 @@ Note: At about 3 jackets a week we can make the four paid units and little more 
 ## 12 — Next, to the Gala
 Pre-order now: a S$5 deposit holds yours.
 
+<span class="rubric">7 · Next</span>
+
+<div class="decor bob pop" style="left:560px;bottom:115px;width:120px;rotate:-8deg"><img src="assets/decor/v10-jacket-doodle.svg" alt=""></div>
+
 ::: stats hero
-<p>1</p>
+<p>2</p>
 
-more paid order to reach our goal of 5
+more paid orders to reach our goal of 5
 |||
-<p>4</p>
+<p>3</p>
 
-jackets to print and deliver to paid buyers before the Gala
+paid jackets to deliver
 :::
 
 ::: cols w3-2
 ::: card
 ### Before 14–18 Dec
-1. Print, check and hand over the four paid jackets
-2. Finish the resizable version
+1. Fix the joints, the leak and the frozen fit
+2. Print, check and hand over the three paid jackets
 3. Sell S$29 and S$39 at the Gala
 :::
 |||
@@ -423,7 +575,12 @@ Note: Then questions.
 
 <!-- .slide: class="title nodoodle annex" -->
 # Annex
-A1 Prototyping Canvas · A2 Architecture schematic · A3 BOM + supplier choice · A4 Gantt · A5 Risk register · A6 Feedback log · A7 Payment proof · A8 Cooling model · A9 Print plan · A10 Prototype wall · A11 Colour and facet options · A12 Prototyping spend
+A1 Prototyping Canvas · A2 Architecture schematic · A3 BOM + supplier choice · A4 Gantt · A5 Risk register · A6 Feedback log · A7 Change requests · A8 Cooling model · A9 Print plan · A10 Prototype wall · A11 Colour and facet options · A12 Break-even and fixed costs · A13 Sales plan · A14 Tests done · A15 Tests still to do · A16 Channel evidence · A17 Version history · A18 All dimensions
+
+<div class="decor bob pop" style="left:1080px;bottom:190px;width:85px;rotate:-14deg;--d:.4s"><img src="assets/decor/v10-cartridge.svg" alt=""></div>
+<div class="decor bob pop" style="left:1190px;bottom:205px;width:50px;rotate:10deg;--d:1.2s"><img src="assets/decor/v10-cartridge.svg" alt=""></div>
+<div class="decor bob pop" style="left:1290px;bottom:170px;width:130px;rotate:-6deg;--d:.8s"><img src="assets/decor/v10-jacket-doodle.svg" alt=""></div>
+<div class="decor bob pop" style="left:1460px;bottom:200px;width:50px;rotate:-10deg;--d:1.6s"><img src="assets/decor/v10-cartridge.svg" alt=""></div>
 
 ---
 
@@ -434,11 +591,11 @@ A1 Prototyping Canvas · A2 Architecture schematic · A3 BOM + supplier choice �
 ### Critical assumption
 The jacket cools a 500 mL bottle to 15 °C in about 15 min and keeps it there for 3 h.
 |||
-### Test
-Thermometer readings at 0–20 min, 5 filled cartridges, water swirled (30 Nov).
+### Test (T1)
+Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 |||
 ### Result
-**Not met at 15 min:** 18.8 °C, then 15.5 °C at 20 min. Goal was ≤ 15 °C within 15 min. The 3 h hold has not been measured.
+**Met, when swirled:** 14.3 °C in 15 min. Goal was ≤ 15 °C within 15 min. The 3 h hold has not been measured (T10).
 :::
 
 ---
@@ -448,10 +605,12 @@ Thermometer readings at 0–20 min, 5 filled cartridges, water swirled (30 Nov).
 
 ::: cols
 ::: fit
-<model-viewer src="assets/v8-final-exploded.glb" alt="Exploded v8 jacket" camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 75deg auto"></model-viewer>
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-exploded.glb" alt="Exploded v8 jacket" camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 75deg auto"></model-viewer>
 :::
 |||
 ::: card
+**Make:** shell, top, cartridges, clips, lock · **Buy:** foam, gel powder, bottle
+
 **Chunks:** Shell (shell with core, two half domes) · Cooling (cartridges, gel, plugs) · Holding (clips, pins, springs) · Insulation (foam) · Lock (hinge pins, knob, slider, post)
 
 **Interfaces:** bottle ↔ cartridge face (contact sets speed) · cartridge ↔ clip (snap pin) · half domes ↔ shell (two hinge pins) · knob ↔ lock post on the shell
@@ -468,22 +627,27 @@ Thermometer readings at 0–20 min, 5 filled cartridges, water swirled (30 Nov).
 | PETG: cartridges, plugs | 240.4 g | Make | 3.92 | Shopee, 16.30/kg | 1 kg | 2 days |
 | PLA: shell, top, clips, small parts | 271.2 g | Make | 4.53 | Shopee, 16.70/kg | 1 kg | 2 days |
 | Scrap 10% on prints | | | 0.84 | | | |
-| Insulation foam sheet | 1 | Buy | 2.83 | Shopee | [TBC] | 5 days |
-| Gel powder | 2 packs | Buy | [TBC] | Taobao | 50 packs | [TBC] |
+| Insulation foam, 44 × 30 cm | 1 piece | Buy | 0.57 | Shopee, 4.53 per 120 × 100 cm | 1 m | 5 days |
+| Gel powder | 2 packs | Buy | 0.14 | Taobao, 3.41 | 50 packs | In stock; 7 days to reorder |
 | Packaging (estimate) | 1 | Buy | 1.00 | [TBC] | [TBC] | [TBC] |
+| **Jacket unit cost** | | | **11.00** | | | |
 | 500 mL aluminium bottle (S$39 option) | 1 | Buy | 5.45 | Shopee | 1 | 3 days |
 
-**Why Shopee:** the Gala date is fixed. Taobao and Pinduoduo filament is cheaper by up to S$9 per kg but takes 7–25 days.
+::: card small
+**Quotes (S$, + shipping):** PETG per kg: Shopee 16.30, 2 days · Taobao 10.10 + 2.66, 7 days · Pinduoduo 7.00, 25 days. PLA per kg: Shopee 16.70, 2 days · Taobao 15.60 + 2.66, 25 days · Pinduoduo 9.80, 7 days. Foam: Shopee 4.53 per 120 × 100 cm, 8 jackets · Taobao 1.46 + 1.20 per 40 × 100 cm, 2 jackets, 7 days. The Gala date is fixed, so we chose speed.
+:::
+
+<p class="src">Model costs from sliced grams and shop prices, not receipts. Foam: around a 14 cm jacket (44 cm) × 30 cm. Printer time, student labour and glue not costed.</p>
 
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
 ## A4 — WBS and Gantt
 
-![Plan to the Gala](assets/gantt.svg)
+<div class="chart gantt" data-chart="gantt" role="img" aria-label="Plan to the Gala, 2 to 18 December"></div>
 
 ::: card
-**Critical path:** order parts (2–3 Dec) → print (4–13 Dec) → assemble, check, deliver → Gala (14–18 Dec)
+**Critical path:** order parts and redesign (2–3 Dec) → print (4–13 Dec) → assemble, check, deliver → Gala (14–18 Dec)
 
 **Owners:** [TBC: order / print / assemble and check / deliver / Gala]
 :::
@@ -497,8 +661,10 @@ Thermometer readings at 0–20 min, 5 filled cartridges, water swirled (30 Nov).
 |---|---|---|---|---|
 | Printer time runs out | High | High | [TBC] | Two printers; batch cartridges; book slots early |
 | Cooling misses the target | Med | High | [TBC] | Promise measured numbers only; "swirl" in the instructions |
-| Cartridge leaks | Low | High | [TBC] | 1 h upside-down leak test on every unit |
-| Unit cost over the price limit | Med | Med | [TBC] | Weekly BOM review; price the gel powder first |
+| Cartridge leaks: found at the clip hole (T8) | High | High | [TBC] | Redesign the hole; test every unit; replace leaking cartridges free |
+| Parts fall apart without glue (T5, T6) | High | High | [TBC] | Redesign the joints; glue v8 until then |
+| Frozen cartridges expand and don't fit (T7) | High | High | [TBC] | Leave room for freezing |
+| Unit cost over the price limit | Med | Med | [TBC] | Weekly BOM review; get the real packaging price |
 | Depositor wants the old design | Med | Low | [TBC] | Message with new design; refund if they ask |
 
 ---
@@ -508,37 +674,31 @@ Thermometer readings at 0–20 min, 5 filled cartridges, water swirled (30 Nov).
 
 | Who | Saw | Said | Action |
 |---|---|---|---|
-| B1, paid S$5 | v4 | Doesn't want to twist the cap every time | Hinged half domes, no cap |
-| B2, paid S$5 | [TBC] | Fears leaking | Sealed cartridges, fill plug, leak test |
-| B3, paid S$5 | v7 | Might be too bulky | Slim 65 mm version |
-| B4, paid S$5 | Sticks | Doesn't want anything put in the drink | Jacket outside the bottle |
-| Round 3 survey, 9 people | v1 | Too heavy or bulky: top reason not to buy; pre-freezing the biggest hassle (5 of 9) | Slim jacket; chain lies flat in the freezer |
+| B1 | v4 images | Doesn't want to twist the cap every time | Hinged half domes, no cap |
+| B2 | Images | Fears leaking | Fill plug, leak test; clip hole leaks, redesign (T8) |
+| B3 | v7 images | Might be too bulky | Slim 65 mm version |
+| B4 | Stick images | Doesn't want anything put in the drink | Jacket outside the bottle |
+| Round 3 survey, 9 people | v1 images | Too heavy or bulky: top reason not to buy; pre-freezing the biggest hassle (5 of 9) | Slim jacket; chain lies flat in the freezer |
+| One buyer | Printed jacket | "Heavy" | Weigh it (T11) |
 | One customer | – | Wants to use their own bigger bottle | Resizable version, in development |
 
-<p class="src">Buyers anonymised. All four deposits are for the S$39 jacket + bottle.</p>
+<p class="src">Anonymised: B1–B4 gave feedback, three people paid a S$5 deposit for the S$39 jacket + bottle. One buyer tried the printed jacket.</p>
 
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A7 — Proof of payment
+## A7 — Change requests, prioritised
 
-::: cols
-::: ph-box
-[TBC: PayNow B1]
-:::
-|||
-::: ph-box
-[TBC: PayNow B2]
-:::
-|||
-::: ph-box
-[TBC: PayNow B3]
-:::
-|||
-::: ph-box
-[TBC: PayNow B4]
-:::
-:::
+| # | Request | What we changed | Proof |
+|---|---|---|---|
+| 1 | **B3:** might be too bulky; one buyer who tried it: heavy | Slim 65 mm jacket, 141.6 mm wide; weigh it (T11) | A17, v7 |
+| 2 | **B1:** don't twist the cap every time | Two half domes swing open, no cap | A17, v8 |
+| 3 | **B2:** fears leaking | Fill plug; leak test found a leak at the clip hole, redesign | T8 |
+| 4 | **B4:** nothing put in the drink | Dropped the sticks for a jacket | A17 |
+| 5 | **Survey:** price | Jacket-only option at S$29 | 10 |
+| 6 | **One customer:** own bigger bottle | Resizable version, in development | – |
+
+<p class="src">Priority = impact × ease.</p>
 
 ---
 
@@ -548,12 +708,12 @@ Thermometer readings at 0–20 min, 5 filled cartridges, water swirled (30 Nov).
 ::: cols w3-2
 | Minute | 0 | 5 | 10 | 15 | 20 |
 |---|---|---|---|---|---|
-| **Measured, swirled** (°C) | 28.6 | 24.5 | 22.5 | 18.8 | 15.5 |
-| Model, swirled (°C) | 30.0 | 25.0 | 21.2 | 18.3 | 16.0 |
-| Model, still (°C) | 30.0 | 26.0 | 22.8 | 20.2 | 18.0 |
+| **T1 measured, swirled** (°C) | 28.6 | 24.5 | 22.5 | **14.3** | – |
+| M1 model, swirled (°C) | 30.0 | 25.0 | 21.2 | 18.3 | 16.0 |
+| M2 model, still (°C) | 30.0 | 26.0 | 22.8 | 20.2 | 18.0 |
 
 ::: card small
-**Read it fairly:** the model starts 1.4 °C warmer and uses 6 cartridges, the test used 5. Drop from the start: 6.1 °C measured vs 8.8 °C model at 10 min; 13.1 vs 14.0 at 20 min. No no-jacket control was run.
+**Read it fairly:** swirled every 5 min. 14.3 °C is the thermometer in the photo; an earlier log read 18.8 °C at 15 min. The model starts 1.4 °C warmer and uses 6 cartridges, the test 5. The model said 23 min to 15 °C. **T2**, not swirled: about 30 min; the model said 29. No no-jacket control was run.
 :::
 |||
 | Bottle (model, still) | Reaches 15 °C |
@@ -564,7 +724,7 @@ Thermometer readings at 0–20 min, 5 filled cartridges, water swirled (30 Nov).
 | 80 mm | 67 min |
 
 ::: card small
-**Contact sets speed:** 0.5 mm of air nearly doubles the time (model).
+**Contact sets speed:** we measured about 1 mm of gap (T7); 0.5 mm of air nearly doubles the time (model).
 
 **Sticks vs jacket (model):** ≈ 75 min vs over 5 h.
 :::
@@ -588,7 +748,7 @@ Thermometer readings at 0–20 min, 5 filled cartridges, water swirled (30 Nov).
 | Other small parts | 1 plate | PLA | 17.89 | 57 m |
 | **Total per jacket** | 7 plates | | **511.6** | **21 h 29 m** |
 
-<p class="src">Sliced values for v8, one jacket.</p>
+<p class="src">Sliced values for v8, one jacket. Print rules: overhangs kept printable on everything but the clip; 0.8 mm facet skin is two print lines.</p>
 
 ---
 
@@ -633,18 +793,149 @@ Thermometer readings at 0–20 min, 5 filled cartridges, water swirled (30 Nov).
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A12 — Prototyping spend
+## A12 — Break-even and fixed costs
 
-::: cols w3-2
-| Item | S$ |
+::: cols w2-3
+| Spent once | S$ |
 |---|---|
+| MicroSD cards (26.00 + 12.99) | 38.99 |
 | PETG filament | 20.90 |
-| MicroSD card (KIOXIA) | 26.00 |
-| MicroSD card | 12.99 |
-| Temperature display, bottle, ziplock bag, ice powder pack, insulation sheet | [TBC] |
-| **Total of priced items** | **59.89** |
+| USB quick cooling bottle | 17.90 |
+| Steel double layer bottle | 9.94 |
+| Temperature display × 3 | 8.17 |
+| Ziplock bags × 4 | 7.53 |
+| 500 mL aluminium bottle | 5.45 |
+| Gel powder B (20 packs) | 3.26 |
+| Self-sealing ice packs | 2.85 |
+| Insulation sheet | 1.46 |
+| Marketing (estimate): 5 A3 posters, 100 A5 flyers | 30.00 |
+| **Total fixed cost** | **146.45** |
 |||
-::: card win
-Spent once on testing, not in the unit cost. The priced items are recovered after **4 jackets** at S$29 (S$15.88 profit each).
+| Scenario | Contribution | Margin | Break-even |
+|---|---|---|---|
+| **Jacket, S$29** | S$18.00 | 62.1% | **9 units** |
+| Jacket + bottle, S$39 | S$22.55 | 57.8% | 7 units |
+| Scrap 30%, S$29 | S$16.31 | 56.2% | 9 units |
+| Lower price, S$25 | S$14.00 | 56.0% | 11 units |
+| Shop keeps 40% of S$29 | S$6.40 | 36.8% | 23 units |
+
+::: card win small
+Contribution = price − unit cost − selling costs (S$0: PayNow, hand-over). Break-even = S$146.45 ÷ contribution, rounded up. Lowest price for 50%: S$22.00 jacket, S$32.90 set; the survey named S$10–30.
+
+Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 100 flyers about S$15, from online listings.
 :::
 :::
+
+---
+
+<!-- .slide: class="band annex nodoodle" -->
+## A13 — One-page sales plan
+
+| Item | Our plan |
+|---|---|
+| **Customer** | Court and outdoor sports players in Singapore, 1–3 h sessions, drink 1 L or more |
+| **Promise** | Cold sports water, without the dispenser |
+| **Awareness** | TikTok @coolanywhere_biangbiang, Facebook Coolanywhere, sports clubs and friends, then the Gala |
+| **Purchase** | Google Form pre-order |
+| **Model** | Direct sale: S$29 jacket, S$39 with bottle, spare cartridges planned; leaking cartridge replaced free |
+| **Payment, delivery** | PayNow or bank transfer: S$5 deposit, balance on hand-over in person, December; refund if they ask |
+| **Posting rhythm** | [TBC: posts per week] |
+| **Goal** | 5 paid orders at 50% margin or more; 3 so far |
+
+---
+
+<!-- .slide: class="band annex nodoodle" -->
+## A14 — Tests done, by the team
+
+| Code | Test | On | Pass line | Result |
+|---|---|---|---|---|
+| **T1** | Cool-down, swirled every 5 min | v8, 5 cartridges | ≤ 15 °C in 15 min | **Met:** 14.3 °C in 15 min |
+| **T2** | Cool-down, not swirled | v8, 5 cartridges | ≤ 15 °C in 15 min | **Missed:** about 30 min |
+| **T3** | Two gels, 40 mL in about 180 mL of water | Blue gel, white gel | Colder, sooner | From 28 °C: blue 12.9 °C in 6 min; white 19.2 °C in 18 min → **blue** |
+| **T4** | Parts fit | v5–v7 prints, mini | No wobble, no jam | Wobble and jam found → snug holes, more clearance |
+| **T5** | Locks, carried by the bottle | v8 | Jacket lifts with the bottle | **Only when glued:** parts fall apart → redesign |
+| **T6** | Bottle slides in and out | v8 | Easy by hand | Easy, but parts fall off unless glued → redesign |
+| **T7** | Cartridges fit on the core | v8, ruler | Touch the wall | About 1 mm gap; **frozen: don't fit**, they expand |
+| **T8** | Leak, 1 h upside down | Cartridges | No leak | **Leaks** at the clip hole, probably a print problem → redesign |
+| **T9** | 1 m drop | First unit of a batch | Nothing breaks | Passed: survived |
+| **T12** | Target player uses the jacket | v8, 1 of 3–5 people | 4 of 5 in under 60 s | One buyer tried it: "heavy" |
+
+<p class="src">Also modelled in Excel (A8): M1 swirled, M2 still, M3 hours cold, M4 sticks vs jacket, M5 bottle widths.</p>
+
+---
+
+<!-- .slide: class="band annex nodoodle" -->
+## A15 — Tests still to do
+
+| Code | Test | Pass line (proposed) | Why |
+|---|---|---|---|
+| **T10** | Hours at or below 15 °C | 3 h | Only a model so far (≈ 5.7 h) |
+| **T11** | Weigh with and without frozen cartridges | ≤ 700 g | "Too heavy": #1 reason not to buy |
+| **T12** | 2–4 more target players load, close and carry it unaided | 4 of 5 in under 60 s | Only one buyer has tried it |
+| **T13** | Real 2 h session with one refill | ≤ 15 °C at hour 2 and after the refill | Proves the promise |
+
+<p class="src">T5 to T8 are repeated after the redesign.</p>
+
+---
+
+<!-- .slide: class="band annex nodoodle" -->
+## A16 — Channel evidence
+
+::: cols
+::: fit
+![TikTok profile](assets/social/tiktok.jpg)
+:::
+|||
+::: fit
+![TikTok video numbers](assets/social/crop-tiktok-metrics.jpg)
+:::
+|||
+::: fit
+![Facebook page](assets/social/facebook.jpg)
+:::
+|||
+::: card small
+**TikTok video**, 1 Dec 9:31 am: 407 views, 9 likes, 10 comments, 1 share, 0 saves, 1 new follower. Watched 5.0 s of 60.1 s; 1.46% watched it all.
+
+**TikTok profile:** 16 followers, 3 posts.
+
+**Facebook post:** 13 views, 1 like.
+
+**Change:** next post is a 15–45 s cut.
+:::
+:::
+
+<p class="src">Screenshots taken 2 Dec 2026, about 1 pm.</p>
+
+---
+
+<!-- .slide: class="band annex nodoodle" -->
+## A17 — Version history
+
+| Version | Problem found | What we did |
+|---|---|---|
+| **v1** · 2 Nov | Water warm in an hour | Bottle, jacket and packs as one set |
+| **Detour** · 16–24 Nov | v1 too heavy, bulky, expensive | Steel sticks; dropped: felt unsafe, short cold time |
+| **v2–v3** | Sticks in the drink | Jacket around the bottle; first crystal look |
+| **v4** | Loose cartridges, gaps | Hinged chain, leaf springs, first full CAD |
+| **v5–v6** | Hard to print and assemble | Snap-on clips, looser thread, reshaped hinge |
+| **v7** · 27–28 Nov | Slow cooling, wobble, bulky | Thin face + ribs, snug holes, slim; mini to test tops |
+| **v8** · by 1 Dec | Flaps fell through, cap misaligned, core came out | <mark>Hinged half domes</mark>, gem lock, one-piece core and shell |
+
+<p class="src">A resizable version (wider opening, handle, no lock) is still being developed. Earlier prints: A10.</p>
+
+---
+
+<!-- .slide: class="band annex nodoodle" -->
+## A18 — All dimensions
+
+| Dimension | Value | Why |
+|---|---|---|
+| Hole for the bottle | **67 mm** | 65 mm bottle + 1 mm each side |
+| Cartridge height | **142 mm** | Straight part of the bottle is 140–146 mm |
+| Cartridge depth | **19.6 mm** | Model: ≈ 5.7 h at or below 15 °C; 15 mm gives 3.6 h |
+| Face toward bottle | **1.2 mm + 3 ribs** | Thin for heat flow; ribs stop it bulging when frozen |
+| Facet skin | **0.8 mm** | Two print lines; traps air as insulation |
+| Pin hole | **4.3 mm for a 4.0 mm pin** | 0.15 mm play: fixed the wobble of the first prints |
+| Width across corners | **141.6 mm** | Slim 65 mm version, after "too bulky" feedback |
+| Half domes open | **about 9° apart** | Enough for the bottle to come out |

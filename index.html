@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="charts.js"></script>
 <style>
 :root{
   --blue:#1b72cf; --blue-d:#155ca8; --navy:#0f2440; --bg:#eaf4ff; --pale:#cfe4fb;
@@ -33,7 +35,7 @@ html,body{background:var(--bg);}
 .reveal a{color:var(--blue);}
 .reveal img{margin:0;max-width:100%;max-height:100%;border-radius:14px;}
 .reveal small,.src{font-size:.6em;color:var(--muted);}
-.reveal mark{background:linear-gradient(transparent 55%,var(--mint) 55%);color:inherit;padding:0 .1em;}
+.reveal mark{background:var(--mint);color:inherit;padding:0 .15em;}
 .reveal table{font-size:.72em;border-collapse:separate;border-spacing:0;width:100%;background:var(--white);border-radius:14px;overflow:hidden;margin:0;}
 .reveal th{background:var(--blue);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.78em;padding:.55em .7em;border:0;}
 .reveal td{padding:.45em .7em;border:0;border-top:1px solid var(--pale);vertical-align:top;}
@@ -91,13 +93,21 @@ html,body{background:var(--bg);}
 .reveal .fit{height:100%;position:relative;}
 .reveal .fit p{height:100%;margin:0;}
 .reveal .fit img{width:100%;height:100%;object-fit:contain;background:#fff;}
+.reveal .chart{width:100%;height:100%;background:#fff;border-radius:14px;overflow:hidden;}
+.reveal .body>.chart.gantt{height:320px;flex:none;}
 .reveal .small{font-size:.8em;}
 .reveal .cols>div>p:has(>img){height:100%;margin:0;}
 .reveal .cols>div>p>img{width:100%;height:100%;object-fit:contain;}
 .reveal p:has(>model-viewer){height:100%;margin:0;position:relative;}
 .reveal .cols.cards>div,.reveal .card,.reveal .cols>div:has(>p>img){overflow:hidden;}
 .reveal .tiny{font-size:.6em;}
-.reveal model-viewer{width:100%;height:100%;background:radial-gradient(circle at 50% 45%,#fff 0,#dcebfc 75%);border-radius:18px;--poster-color:transparent;}
+.reveal model-viewer{width:100%;height:100%;background:radial-gradient(circle at 50% 45%,#9fd0ff 0,#5c9fe4 55%,#1b72cf 100%);border-radius:18px;--poster-color:transparent;}
+/* labels on a 3D model: dot on the part, line to the text (r = text right, l = text left) */
+.reveal .hs{width:18px;height:18px;padding:0;border-radius:50%;border:4px solid #fff;background:var(--blue-d);position:relative;box-sizing:border-box;}
+.reveal .hs span{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--white);color:var(--navy);font:700 26px var(--bf);padding:4px 12px;border-radius:10px;}
+.reveal .hs::after{content:"";position:absolute;top:50%;width:70px;height:3px;margin-top:-1px;background:var(--blue-d);}
+.reveal .hs.r::after{left:100%;} .reveal .hs.r span{left:calc(100% + 70px);}
+.reveal .hs.l::after{right:100%;} .reveal .hs.l span{right:calc(100% + 70px);}
 /* timeline (auto-animate) */
 .reveal .timeline ol{list-style:none;margin:0;padding:0;display:flex;gap:16px;}
 .reveal .timeline li{flex:1;background:var(--white);border-radius:16px;padding:16px 18px;font-size:.62em;color:var(--muted);border:3px solid transparent;}
@@ -138,6 +148,9 @@ html,body{background:var(--bg);}
 
 /* stacked blocks inside a column get a gap; mark stays readable on blue cards */
 .reveal .cols>div>div+div,.reveal .cols>div>table+div,.reveal .cols>div>div+table{margin-top:18px;}
+/* picture on top, caption card below */
+.reveal .cols>div:has(>.fit+.card){display:flex;flex-direction:column;}
+.reveal .cols>div>.fit:has(+.card){flex:1;height:auto;min-height:0;}
 /* a picture box or picture stacked under other blocks takes only the space that is left */
 .reveal .cols>div:has(>div+.ph-box),.reveal .cols>div:has(>div+.fit){display:flex;flex-direction:column;}
 .reveal .cols>div>div+.ph-box,.reveal .cols>div>div+.fit{flex:1;height:auto;min-height:0;}
@@ -170,6 +183,92 @@ html[data-cards="crystal"] .reveal .badge{border:0;border-radius:0;clip-path:pol
 html[data-cards="crystal"] .reveal .dots i{border-radius:0;transform:rotate(45deg) scale(.85);}
 html[data-cards="crystal"] .reveal section.bleed img,
 html[data-cards="crystal"] .reveal section.bleed model-viewer{clip-path:none;}
+
+/* ===== M2 decor, updated for v10 ===== */
+:root{
+  --ice:#9fd0ff;                                   /* M2 doodle light blue, missing in M3 */
+  --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+}
+
+/* 1. Band-slide doodle: v10 jacket replaces the old bottle drawing.
+      It overlaps the bottom edge of the blue band, like in M2. Slow bob when the slide is shown. */
+.reveal section.band::after{
+  right:150px; top:30px; width:118px; height:212px; transform:rotate(-8deg);
+  background:url("assets/decor/v10-jacket-doodle.svg") no-repeat center/contain;
+}
+.reveal section.band.present::after{animation:m-bob-8 6s ease-in-out .55s infinite;}
+@keyframes m-bob-8{0%,100%{transform:translateY(-11px) rotate(-10deg)}50%{transform:translateY(11px) rotate(-6deg)}}
+
+/* 2. Free-placed doodles (jacket, cartridges). Put inline left/top/right/bottom + width on the div. */
+.reveal .decor{position:absolute;z-index:3;pointer-events:none;}
+.reveal .decor img{display:block;width:100%;max-width:none;max-height:none;margin:0;border:0;box-shadow:none;background:none;}
+.reveal section.present .decor.bob img{animation:m-bob 5s ease-in-out calc(.55s + var(--d,0s)) infinite;}
+.reveal section.present .decor.pop{animation:m-pop .35s var(--ease-bounce) calc(.65s + var(--d,0s)) both;}
+@keyframes m-bob{0%,100%{transform:translateY(-11px) rotate(-2deg)}50%{transform:translateY(11px) rotate(2deg)}}
+@keyframes m-pop{0%{transform:scale(0)}}
+
+/* 3. Section pill above the band title ("1 · PRODUCT-SERVICE SYSTEM").
+      Sits in the band's top-left corner. Fine with a one-line title; with two lines, raise the title or skip the pill. */
+.reveal .rubric{position:absolute;left:80px;top:26px;z-index:4;background:#fff;color:var(--navy);
+  border-radius:999px;padding:8px 18px;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;}
+
+/* 4. Highlighter: M2 style, a slightly tilted mint bar that grows left to right (replaces the flat gradient). */
+.reveal mark{position:relative;isolation:isolate;background:none;color:inherit;padding:0 .05em;white-space:nowrap;}
+.reveal mark::before{content:"";position:absolute;inset:2% -6px -6%;background:var(--mint);transform:rotate(-1deg);transform-origin:left;z-index:-1;}
+.reveal section.present mark::before{animation:m-grow .5s var(--ease-out) .9s both;}
+.reveal section.panel .head mark,.reveal section.title .head mark{color:var(--navy);}
+@keyframes m-grow{0%{transform:rotate(-1deg) scaleX(0)}}
+
+/* 6. Hard offset shadow on photos and figures (M2 used it on the concept images). */
+.reveal .hard-shadow, .reveal .hard-shadow img{box-shadow:12px 12px 0 var(--blue);border-radius:16px;}
+
+/* 7. "AI" chip with the sparkle (M2 slide 04). */
+.reveal .chip{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border:5px solid var(--blue);
+  border-radius:999px;padding:10px 22px;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;line-height:1;}
+.reveal .chip svg{width:19px;fill:var(--blue);}
+
+/* 8. Arrows (M2 flow arrows). */
+.reveal .arrow-d{display:block;height:44px;margin:6px auto;}
+.reveal .arrow-r{display:inline-block;width:44px;vertical-align:middle;}
+
+/* 9. Optional: M2 entrance motion. Blue band wipes down, cards rise. */
+.reveal section.band.present .head{animation:m-wipe .55s var(--ease-out) both;}
+.reveal section.present .card,.reveal section.present .stats>div{animation:m-rise .5s var(--ease-bounce) .4s both;}
+@keyframes m-wipe{0%{clip-path:inset(0 0 100%)}100%{clip-path:inset(0)}}
+@keyframes m-rise{0%{opacity:0;transform:translateY(58px)}}
+
+/* placed by decorate(): label on panel slides, photo captions, big line, white card in the blue panel */
+.reveal section.panel .rubric{left:70px;top:50px;}
+.reveal section.panel:has(>.rubric) .head{padding-top:112px;}
+.reveal section.band:has(>.rubric) .head{padding-top:30px;box-sizing:border-box;}
+.reveal .board.roomy>div{font-size:1em;padding:26px 30px;}
+.reveal .board.roomy>div p:first-child{font-size:1.35em;margin-bottom:.4em;}
+.reveal h4{font-family:var(--bf);font-weight:700;font-size:.6em;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin:0;}
+.reveal .hero-line{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;}
+.reveal .hero-line h3{font-size:2.5em;font-weight:800;line-height:1.1;margin:0 0 .12em;}
+.reveal .hero-line p{margin:0;}
+.reveal .cols>div:has(>.ph-box+.cap),.reveal .cols>div:has(>.fit+.cap){display:flex;flex-direction:column;}
+.reveal .cols>div>.ph-box:has(+.cap),.reveal .cols>div>.fit:has(+.cap){flex:1;height:auto;min-height:0;}
+.reveal .cap{font-size:.8em;margin:12px 0 0;}
+.reveal .panel-card{position:absolute;left:70px;bottom:150px;width:470px;padding:30px 34px;border-radius:26px;}
+.reveal .panel-card h4{color:var(--blue-d);margin-bottom:.9em;}
+.reveal .panel-card li{font-size:.85em;}
+.reveal .panel-card ul{margin-bottom:0;}
+.reveal .fit video{width:100%;height:100%;object-fit:contain;background:#000;border-radius:14px;}
+/* things drawn to scale: 18 px = 1 cm */
+.reveal .scale{height:100%;display:flex;align-items:flex-end;justify-content:center;gap:56px;background:#fff;border-radius:18px;padding:24px;box-sizing:border-box;}
+.reveal .scale>div{text-align:center;line-height:1.25;}
+.reveal .scale i{display:block;margin:0 auto 14px;box-sizing:border-box;}
+.reveal .scale b,.reveal .scale span{display:block;font-size:.8em;}
+.reveal .scale span{color:var(--muted);}
+.reveal .scale .a4{width:378px;height:535px;background:#f3f8ff;border:3px solid var(--pale);}
+.reveal .scale .jacket{width:256px;height:317px;background:var(--blue);clip-path:polygon(12% 0,88% 0,100% 14%,100% 94%,92% 100%,8% 100%,0 94%,0 14%);}
+.reveal .scale .bottle{width:117px;height:369px;background:var(--ice);border-radius:44px 44px 14px 14px;}
+/* no motion in the PDF, or when the computer asks for less motion */
+@media print{.reveal *,.reveal *::before,.reveal *::after{animation:none !important;}}
+html.reveal-print .reveal *,html.reveal-print .reveal *::before,html.reveal-print .reveal *::after{animation:none !important;}
+@media (prefers-reduced-motion:reduce){.reveal *,.reveal *::before,.reveal *::after{animation:none !important;}}
 </style>
 </head>
 <body>
@@ -239,8 +338,13 @@ function decorate(){
       const notes=sec.querySelector('aside.notes');
       sec.prepend(head); sec.insertBefore(body, notes||null);
     }
+    // labels, doodles and the white panel card sit on the slide itself, not in the content area
+    sec.querySelectorAll('.rubric,.decor,.panel-card').forEach(el=>{
+      const p=el.parentElement; sec.insertBefore(el, sec.querySelector('aside.notes'));
+      if(p && p.tagName==='P' && !p.textContent.trim() && !p.children.length) p.remove();
+    });
     // [TBC ...] placeholders -> highlighted
-    sec.querySelectorAll('.body p, .body li, .body td, .body h3, .body div, .head p').forEach(el=>{
+    sec.querySelectorAll('.body p, .body li, .panel-card li, .body td, .body h3, .body div, .head p').forEach(el=>{
       if(el.children.length===0 || el.matches('p,li,td,h3'))
         el.innerHTML=el.innerHTML.replace(/\[TBC[^\]]*\]/g,m=>`<span class="ph">${m}</span>`);
     });
@@ -271,11 +375,11 @@ fetch(new URLSearchParams(location.search).get('md')||'slides.md',{cache:'no-sto
   document.getElementById('deck').appendChild(sec);
   Reveal.initialize({
     width:1920,height:1080,margin:0,minScale:.1,maxScale:3,
-    hash:true,center:false,controls:true,progress:true,slideNumber:false,
+    hash:true,center:false,controls:false,progress:true,slideNumber:false,
     transition:'fade',transitionSpeed:'fast',autoAnimateDuration:.7,
     plugins:[RevealMarkdown,RevealNotes]
   });
-  Reveal.on('ready',()=>{ decorate(); Reveal.layout(); Reveal.sync(); });
+  Reveal.on('ready',()=>{ decorate(); setupCharts(); Reveal.layout(); Reveal.sync(); });
   // K flips rounded <-> crystal cards while presenting
   Reveal.addKeyBinding({keyCode:75,key:'K',description:'Switch card style'},()=>{const h=document.documentElement;h.dataset.cards=h.dataset.cards==='crystal'?'rounded':'crystal';});
 });
