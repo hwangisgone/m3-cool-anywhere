@@ -37,7 +37,7 @@ Tran Hai Anh<br>
 Dang Viet Hoang<br>
 
 ::: fit
-<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb" alt="CoolAnywhere jacket, v8" auto-rotate rotation-per-second="25deg" camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 70deg 150%"></model-viewer>
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb?v=3" alt="CoolAnywhere jacket, v8" auto-rotate rotation-per-second="25deg" camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 70deg 150%"></model-viewer>
 <span class="badge" style="right:40px;top:30px">3 paid deposits</span>
 :::
 
@@ -87,7 +87,7 @@ Note: Also compared two cooling gels (T3), and many prints failed on the way (an
 
 ::: cols w1-2
 ::: fit
-<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb" alt="Assembled v8 jacket" auto-rotate camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 65deg auto"></model-viewer>
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb?v=3" alt="Assembled v8 jacket" auto-rotate camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 65deg auto"></model-viewer>
 :::
 |||
 ::: fit hard-shadow
@@ -125,7 +125,7 @@ Note: Say it plainly: buyers decided from pictures and renders; so far one buyer
 
 ::: cols w2-3
 ::: fit
-<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb" alt="v8 jacket with its size" camera-controls disable-zoom shadow-intensity="1" interaction-prompt="none" camera-orbit="0deg 78deg auto">
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb?v=3" alt="v8 jacket with its size" camera-controls disable-zoom shadow-intensity="1" interaction-prompt="none" camera-orbit="0deg 78deg auto">
 <button class="hs r" slot="hotspot-1" data-position="0.03 0.15 0.062" data-normal="0 0 1"><span>18 cm tall</span></button>
 <button class="hs r" slot="hotspot-2" data-position="0.02 0.06 0.066" data-normal="0 0 1"><span>14 cm wide</span></button>
 </model-viewer>
@@ -370,7 +370,7 @@ Thin ribbed face, slim; half-size mini to test tops
 :::
 |||
 ::: fit
-<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb" alt="v8 model" auto-rotate interaction-prompt="none" disable-zoom shadow-intensity="1" camera-orbit="30deg 65deg auto"></model-viewer>
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb?v=3" alt="v8 model" auto-rotate interaction-prompt="none" disable-zoom shadow-intensity="1" camera-orbit="30deg 65deg auto"></model-viewer>
 :::
 ::: card small win
 ### v8
@@ -435,7 +435,7 @@ comments
 
 ::: cols w1-2
 ::: fit
-<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-exploded.glb" alt="Jacket and spare cartridges" auto-rotate camera-controls disable-zoom shadow-intensity="1" camera-orbit="20deg 75deg auto"></model-viewer>
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-exploded.glb?v=3" alt="Jacket and spare cartridges" auto-rotate camera-controls disable-zoom shadow-intensity="1" camera-orbit="20deg 75deg auto"></model-viewer>
 :::
 |||
 ::: stats
@@ -679,7 +679,7 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 
 ::: cols
 ::: fit
-<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-exploded.glb" alt="Exploded v8 jacket" camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 75deg auto"></model-viewer>
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-exploded.glb?v=3" alt="Exploded v8 jacket" camera-controls disable-zoom shadow-intensity="1" camera-orbit="30deg 75deg auto"></model-viewer>
 :::
 |||
 ::: card
