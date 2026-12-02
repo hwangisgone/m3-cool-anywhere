@@ -598,7 +598,7 @@ Note: Payment by PayNow, no fee: S$5 deposit, balance on hand-over. Fixed cost S
 **Gemini:** Note ideas
 :::
 |||
-::: card side
+::: card small
 ### Ethics
 - **Authorship:** AI generates ideas; our team selects, modifies, and tests before implementation
 
