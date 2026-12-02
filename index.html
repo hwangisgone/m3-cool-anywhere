@@ -251,12 +251,24 @@ html[data-cards="crystal"] .reveal section.bleed model-viewer{clip-path:none;}
 .reveal .cols>div:has(>.ph-box+.cap),.reveal .cols>div:has(>.fit+.cap){display:flex;flex-direction:column;}
 .reveal .cols>div>.ph-box:has(+.cap),.reveal .cols>div>.fit:has(+.cap){flex:1;height:auto;min-height:0;}
 .reveal .cap{font-size:.8em;margin:12px 0 0;}
+.reveal .cols>div>.cap+.fit{margin-top:16px;}
 .reveal .panel-card{position:absolute;left:70px;bottom:150px;width:470px;padding:30px 34px;border-radius:26px;}
 .reveal .panel-card h4{color:var(--blue-d);margin-bottom:.9em;}
 .reveal .panel-card li{font-size:.85em;}
 .reveal .panel-card ul{margin-bottom:0;}
 .reveal .fit video{width:100%;height:100%;object-fit:contain;background:#000;border-radius:14px;}
 .reveal .fit.cover img,.reveal .fit.cover video{object-fit:cover;object-position:50% 42%;}
+/* labels above (u) or below (d) a part: --len line length, --dx sideways shift */
+.reveal .hs.u::after,.reveal .hs.d::after{left:50%;width:3px;height:var(--len,80px);margin:0 0 0 -1px;}
+.reveal .hs.u::after{top:auto;bottom:100%;} .reveal .hs.d::after{top:100%;}
+.reveal .hs.u span,.reveal .hs.d span{left:calc(50% + var(--dx,0px));top:auto;transform:translateX(-50%);width:max-content;max-width:235px;white-space:normal;text-align:center;font:400 23px/1.15 var(--bf);padding:8px 14px;}
+.reveal .hs.u span{bottom:calc(100% + var(--len,80px));} .reveal .hs.d span{top:calc(100% + var(--len,80px));}
+.reveal .hs span b{display:block;font-size:26px;font-weight:700;color:var(--blue-d);}
+.reveal .hs.u,.reveal .hs.d{width:14px;height:14px;border-width:3px;}
+/* test slides: explain | chart | goal */
+.reveal .cols.mid>div{flex:1;} .reveal .cols.mid>div:nth-child(2){flex:2.1;}
+.reveal .card.goal{position:relative;padding-right:185px;min-height:196px;}
+.reveal .card.goal .badge{right:20px;top:22px;}
 /* things drawn to scale: 18 px = 1 cm */
 .reveal .scale{height:100%;display:flex;align-items:flex-end;justify-content:center;gap:56px;background:#fff;border-radius:18px;padding:24px;box-sizing:border-box;}
 .reveal .scale>div{text-align:center;line-height:1.25;}

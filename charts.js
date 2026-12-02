@@ -9,36 +9,35 @@
     // 04: water temperature (°C) by minute
     cooling: () => ({
       grid: { left: 90, right: 40, top: 90, bottom: 90 },
-      legend: { top: 20, left: 24, itemWidth: 40, itemGap: 22, textStyle: text(22), data: ['Swirled (T1)', 'Not swirled (T2)', 'Model, swirled'] },
+      legend: { top: 20, left: 24, itemWidth: 40, itemGap: 22, textStyle: text(22), data: ['Test 1, swirled', 'Test 2, still', 'Model, swirled'] },
       tooltip: { trigger: 'item', formatter: p => p.seriesName + ': ' + p.value[1] + ' °C at ' + p.value[0] + ' min' },
       xAxis: { type: 'value', min: 0, max: 35, interval: 5, name: 'minutes in the jacket', nameLocation: 'middle', nameGap: 48, nameTextStyle: text(25, { color: MUTED }), axisLabel: text(25, { color: MUTED }), splitLine: { show: false }, axisLine: { lineStyle: { color: GRID } }, axisTick: { show: false } },
-      yAxis: { type: 'value', min: 5, max: 30, interval: 5, axisLabel: text(25, { color: MUTED, formatter: '{value} °C' }), splitLine: { lineStyle: { color: GRID, width: 2 } } },
+      yAxis: { type: 'value', min: 0, max: 30, interval: 5, axisLabel: text(25, { color: MUTED, formatter: '{value} °C' }), splitLine: { lineStyle: { color: GRID, width: 2 } } },
       series: [
         { name: 'Model, swirled', type: 'line', data: [[0, 30], [5, 25], [10, 21.2], [15, 18.3], [20, 16], [23, 15]], symbol: 'none', lineStyle: { color: GREY, width: 4, type: 'dashed' }, itemStyle: { color: GREY } },
-        { name: 'Swirled (T1)', type: 'line', symbol: 'circle', symbolSize: 18, lineStyle: { color: BLUE, width: 7 }, itemStyle: { color: BLUE, borderColor: '#fff', borderWidth: 3 },
-          data: [[0, 28.6], [5, 24.5], [10, 20.3], { value: [15, 14.3], label: { show: true, position: [-130, 16], formatter: '14.3 °C\nat 15 min', ...text(27, { fontWeight: 700 }) } }, [20, 10.4], { value: [25, 7], label: { show: true, position: 'right', distance: 12, formatter: '7 °C', ...text(27, { fontWeight: 700 }) } }],
+        { name: 'Test 1, swirled', type: 'line', symbol: 'circle', symbolSize: 18, lineStyle: { color: BLUE, width: 7 }, itemStyle: { color: BLUE, borderColor: '#fff', borderWidth: 3 },
+          data: [[0, 28.6], [5, 24.5], [10, 20.3], { value: [15, 14.3], label: { show: true, position: [-130, 16], formatter: '14.3 °C\nat 15 min', ...text(27, { fontWeight: 700 }) } }, [20, 10.4], [25, 7], { value: [30, 6], label: { show: true, position: 'right', distance: 12, formatter: '6 °C', ...text(27, { fontWeight: 700 }) } }],
           markLine: { silent: true, symbol: 'none', lineStyle: { color: BLUE_D, width: 3, type: 'solid' }, data: [{ yAxis: 15 }], label: { position: 'insideStartTop', formatter: 'Target 15 °C', ...text(25, { color: BLUE_D, fontWeight: 700 }) } } },
         // T2 has only its end reading; the dotted line joins it to T1's start (no readings in between)
-        { name: 'Not swirled (T2)', type: 'line', symbol: 'none', lineStyle: { color: NAVY, width: 5, type: 'dotted' }, itemStyle: { color: NAVY }, data: [[0, 28.6], { value: [30, 15.5], symbol: 'circle', symbolSize: 18, label: { show: true, position: 'right', distance: -10, offset: [-20, -44], formatter: '15.5 °C\nat 30 min', ...text(25, { fontWeight: 700 }) } }] },
+        { name: 'Test 2, still', type: 'line', symbol: 'none', lineStyle: { color: NAVY, width: 5, type: 'dotted' }, itemStyle: { color: NAVY }, data: [[0, 28.6], { value: [30, 15.5], symbol: 'circle', symbolSize: 18, label: { show: true, position: 'right', distance: -10, offset: [-20, -44], formatter: '15.5 °C\nat 30 min', ...text(25, { fontWeight: 700 }) } }] },
       ],
     }),
 
-    // 04: long test (T10), [hours since 8:00, water °C, body °C]
+    // 04: long test (T3), [about hour, water °C]; the first half hour is T1's curve
     hold: () => {
-      const d = [[0, 28, 28], [1.4, 4.7, 4.5], [2.4, 4.5, 4.6], [3.45, 3.9, 3.6], [6.517, 5, 4.5], [8.517, 7.8, 9]];
-      const at = (h, k) => { let i = 0; while (d[i + 1][0] < h) i++; const a = d[i], b = d[i + 1]; return a[k] + (b[k] - a[k]) * (h - a[0]) / (b[0] - a[0]); };
-      const hourly = k => [1, 2, 3, 4, 5, 6, 7, 8].map(h => [h, +at(h, k).toFixed(1)]);
-      const line = (name, k, color, width, type, extra) => ({ name, type: 'line', symbol: 'circle', symbolSize: 17, lineStyle: { color, width, type }, itemStyle: { color, borderColor: '#fff', borderWidth: 3 }, data: d.map(r => [r[0], r[k]]), ...extra });
-      const open = (k, color) => ({ name: 'Every hour (interpolated)', type: 'scatter', z: 5, symbolSize: 11, itemStyle: { color: '#fff', borderColor: color, borderWidth: 3 }, data: hourly(k) });
-      const water = line('Water', 1, BLUE, 7, 'solid', { z: 4, markLine: { silent: true, symbol: 'none', lineStyle: { color: BLUE_D, width: 3, type: 'solid' }, data: [{ yAxis: 15 }], label: { position: 'insideEndTop', formatter: 'Target 15 °C', ...text(25, { color: BLUE_D, fontWeight: 700 }) } } });
-      water.data[5] = { value: water.data[5], label: { show: true, position: 'bottom', distance: 12, formatter: '7.8 °C', ...text(27, { fontWeight: 700 }) } };
+      const t1 = [[0, 28.6], [5 / 60, 24.5], [10 / 60, 20.3], [15 / 60, 14.3], [20 / 60, 10.4], [25 / 60, 7], [30 / 60, 6], [1, 5]];
       return {
         grid: { left: 90, right: 50, top: 90, bottom: 90 },
-        legend: { top: 20, left: 24, itemWidth: 40, itemGap: 22, textStyle: text(22) },
-        tooltip: { trigger: 'item', formatter: p => p.seriesName + ': ' + p.value[1] + ' °C at ' + p.value[0].toFixed(1) + ' h' },
-        xAxis: { type: 'value', min: 0, max: 9, interval: 1, name: 'hours in the jacket', nameLocation: 'middle', nameGap: 48, nameTextStyle: text(25, { color: MUTED }), axisLabel: text(25, { color: MUTED }), splitLine: { show: false }, axisLine: { lineStyle: { color: GRID } }, axisTick: { show: false } },
+        legend: { top: 20, left: 24, itemWidth: 40, itemGap: 22, textStyle: text(24) },
+        tooltip: { trigger: 'item', formatter: p => p.seriesName + ': ' + p.value[1] + ' °C at about ' + Math.round(p.value[0] * 10) / 10 + ' h' },
+        xAxis: { type: 'value', min: 0, max: 8.5, interval: 1, name: 'hours in the jacket', nameLocation: 'middle', nameGap: 48, nameTextStyle: text(25, { color: MUTED }), axisLabel: text(25, { color: MUTED, formatter: v => v > 8 ? '' : v }), splitLine: { show: false }, axisLine: { lineStyle: { color: GRID } }, axisTick: { show: false } },
         yAxis: { type: 'value', min: 0, max: 30, interval: 5, axisLabel: text(25, { color: MUTED, formatter: '{value} °C' }), splitLine: { lineStyle: { color: GRID, width: 2 } } },
-        series: [line('Body', 2, NAVY, 4, 'dashed', { z: 3 }), water, open(2, NAVY), open(1, BLUE)],
+        series: [
+          { name: 'First 30 min, from test 1', type: 'line', symbol: 'none', lineStyle: { color: GREY, width: 5, type: 'dashed' }, itemStyle: { color: GREY }, data: t1 },
+          { name: 'Test 3', type: 'line', symbol: 'circle', symbolSize: 18, lineStyle: { color: BLUE, width: 7 }, itemStyle: { color: BLUE, borderColor: '#fff', borderWidth: 3 },
+            data: [{ value: [0, 28], label: { show: true, position: 'right', distance: 14, formatter: '28 °C', ...text(27, { fontWeight: 700 }) } }, '-', { value: [1, 5], label: { show: true, position: 'bottom', distance: 10, formatter: '5 °C', ...text(27, { fontWeight: 700 }) } }, [2, 4.5], [3, 3.9], [6, 5], { value: [8, 7.8], label: { show: true, position: 'bottom', distance: 14, formatter: '7.8 °C', ...text(27, { fontWeight: 700 }) } }],
+            markLine: { silent: true, symbol: 'none', lineStyle: { color: BLUE_D, width: 3, type: 'solid' }, data: [{ yAxis: 15 }], label: { position: 'insideMiddleTop', formatter: 'Goal: 15 °C or colder', ...text(25, { color: BLUE_D, fontWeight: 700 }) } } },
+        ],
       };
     },
 

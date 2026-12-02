@@ -11,10 +11,10 @@ Put pictures in `assets/` with the names below. Tell Claude when they are in, or
 :::
 ```
 
-## 1. Orange boxes on main slides (3 left)
+## 1. Orange boxes on main slides (1 left: 11)
 
-- [ ] **08** Mood board → `moodboard.jpg`. Must show 3–5 colours with hex, 1–2 typefaces, customer in setting, textures, 3 tone words
-- [ ] **04** Room temperature in the long test (T10)
+- [ ] **08** Mood board is in, but the rubric also asks for 3–5 colours with hex, 1–2 typefaces, the customer in setting and 3 tone words
+- [ ] **07** says 9 comments; the screenshot shows 9 likes and 10 comments
 - [ ] **11** Which AI tool made the promo video, logo and social posts. The video has an AI sparkle mark, so it must be disclosed
 
 ## 2. Check these before presenting
@@ -34,26 +34,23 @@ Put pictures in `assets/` with the names below. Tell Claude when they are in, or
 - [ ] **Sales 4 and 5.** The rubric asks for at least 5; we have 3 (05, 12)
 - [ ] **More hands-on users** (T12): one buyer so far, "heavy"
 - [ ] **Weigh v8** (T11). Estimate is about 930 g against the 700 g target, so don't claim it's met
-- [ ] **v8 photos**: `v8-photo.jpg` (title, 02), `v8-open.jpg`, `v8-locked.jpg` (02)
 - [ ] **Video** is in (08), but it is 60 s and landscape (1280 × 720). The rubric wants 9:16, 15–45 s, captions
-- [ ] **Promo doesn't match v8:** the video and diagram show an older jacket, and one says "CoolingAnywhere"
+- [x] (accepted as is, 2 Dec) **Promo doesn't match v8:** the video and diagram show an older jacket, and one says "CoolingAnywhere"
 - [ ] **Poster price** says "S$29 early-bird, planned regular price S$39, save S$10" and "5% off group orders". The deck says S$29 = jacket only, S$39 = with bottle, and has no group discount. Fix one of them
-- [ ] **Poster, diagram and storyline** say "CoolingAnywhere" and show an older jacket with a threaded collar; the poster has no QR, and the diagram is a flowchart, not numbered parts (max 6 callouts)
+- [ ] (name and older jacket accepted, 2 Dec) The poster has no QR, and the diagram is a flowchart, not numbered parts (max 6 callouts)
 
 ## 4. Claude wrote these from your files: please confirm
 
 - [ ] **07** The plan: post video, cut to 15–45 s, message commenters the form
 - [ ] **08** Storyboard timings (30 s) and frame 4 as the service moment
-- [ ] **A14, A15** Pass lines: T3–T9 were filled in by Claude; the rest are from the checklist
-- [ ] **04** "Leave room for freezing" (T7) is Claude's wording
+- [ ] **A14, A15** Pass lines: T4–T10 were filled in by Claude; the rest are from the checklist
+- [ ] **04** "Leave room for freezing" (T8) is Claude's wording
 
 ## 5. Other facts
 
-- [ ] Room temperature in the 30 Nov test (A8). T3 started at 28 °C, room temperature
+- [ ] Room temperature in the 30 Nov test (A8). T4 started at 28 °C, room temperature
 - [ ] T13 real session: not done yet
-- [ ] **T10 long test:** was "28 / 4.7 ..." the water and "body" the bottle or the jacket? Date, room temperature, number of cartridges, indoors, swirled, same water all day? The deck says "Water" and "Body"
-- [ ] **v8 picture:** send as `assets/versions/v8.jpg`; 06 shows the 3D model until then
-- [ ] **Storyline picture** (`assets/storyline.jpg`) isn't on a slide: it shows the old collar. Use it on 08 instead of the six text frames?
+- [ ] **T3 long test:** was "28 / 4.7 ..." the water and "body" the bottle or the jacket? Date, room temperature, number of cartridges, indoors, swirled, same water all day? The deck says "Water" and "Body"
 - [ ] Scan the QR code on 12 with a phone before presenting
 - [ ] How each buyer found us; any "no" with a reason (A6)
 - [ ] Posts per week (A13)
@@ -63,7 +60,6 @@ Put pictures in `assets/` with the names below. Tell Claude when they are in, or
 - [ ] Glue isn't in the unit cost (the redesign should remove it)
 - [ ] Parts: how many today, and the theoretical minimum? Any feedback from fab lab staff? (not in the deck)
 - [ ] Print direction of clips and pins (not in the deck)
-- [ ] Failed prints and the mini → `failed-prints.jpg` (A10)
 
 ## 6. Rubric check (from the checklist)
 
@@ -123,6 +119,6 @@ Put pictures in `assets/` with the names below. Tell Claude when they are in, or
 
 - [x] Team names · TikTok and Facebook screenshots and numbers · gel powder price · prototyping prices
 - [x] Charts drawn online with ECharts, data in `charts.js`; pictures instead of tables on 02, 05, 06
-- [x] Answered 2 Dec: T1, blue gel, no freeze–thaw test (removed, tests are now T1–T13), T9 drop survived, redesign while parts ship, 0 pre-orders from posts, payments, one user, free replacement and spare set, aluminium, no 700 mL bottle, FB posts, foam, dimensions slide → size slide
+- [x] Answered 2 Dec: T1, blue gel, no freeze–thaw test (removed, tests are now T1–T13), T10 drop survived, redesign while parts ship, 0 pre-orders from posts, payments, one user, free replacement and spare set, aluminium, no 700 mL bottle, FB posts, foam, dimensions slide → size slide
 - [x] MOQ and lead time kept: the checklist lists them for the BOM (W9 p.46, W10 p.55). "The checklist" was M3-notes-and-checklist.md, merged into section 6
 - [x] Tests renumbered T1–T13 (A14, A15), results and photos in (04) · 3D labels (03) · `VERSIONS.md` v8 and a correction note in `M3-slide-context.md`
