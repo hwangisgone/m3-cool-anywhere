@@ -112,7 +112,7 @@ Freeze → open the half domes → cartridges and bottle in → close, slide the
 :::
 :::
 
-<p class="src">Left: v8 model (colours and lines stylised), without hinge, lock and clips. Right: printed shell and cartridges during the fit test (T4).</p>
+<p class="src">Left: v8 model with the 500 mL bottle (colours and lines stylised), without clips. Right: printed shell and cartridges during the fit test (T4).</p>
 
 Note: Say it plainly: buyers decided from pictures and renders; so far one buyer has tried the printed jacket, and found it heavy. Unlocked, pulling the bottle up pushes the halves about 9 degrees apart; they close by hand, no spring. Locked, lifting the bottle lifts the whole jacket, but only when the parts are glued (T5): say so if asked.
 
@@ -134,7 +134,7 @@ Note: Say it plainly: buyers decided from pictures and renders; so far one buyer
 <div class="scale"><div><i class="a4"></i><b>A4 paper</b><span>21 × 30 cm</span></div><div><i class="jacket"></i><b>Jacket</b><span>14 × 18 cm</span></div><div><i class="bottle"></i><b>500 mL bottle</b><span>6.5 × 20.5 cm</span></div></div>
 :::
 
-<p class="src">Drawn to scale. Jacket without the hinge and lock parts; 3D colours and lines stylised. Every dimension and its reason: A18.</p>
+<p class="src">Drawn to scale. Jacket size without the hinge; 3D colours and lines stylised. Every dimension and its reason: A18.</p>
 
 ---
 
@@ -156,14 +156,39 @@ Note: Say it plainly: buyers decided from pictures and renders; so far one buyer
 ### <mark>Swirl it</mark>
 **T1** swirled: 14.3 °C in **15 min**
 
-**T2** not swirled: 15 °C in about **30 min**
+**T2** not swirled: 15.5 °C in **30 min**
 :::
 ::: card
 Goal met: ≤ 15 °C in 15 min
 :::
 :::
 
-<p class="src">Measured 30 Nov, v8, 5 cartridges. Hours of cold are still a model (≈ 5.7 h). Detail: A8. All tests: A14, A15.</p>
+<p class="src">Measured 30 Nov, v8, 5 cartridges. T2: only the end was read; the dotted line joins it to T1's start. Detail: A8. All tests: A14, A15.</p>
+
+---
+
+<!-- .slide: class="band" -->
+## 04 — Still 7.8 °C after 8.5 hours
+
+<span class="rubric">2 · Testing and iteration</span>
+
+::: cols w2-1
+::: fit
+<div class="chart" data-chart="hold" role="img" aria-label="Water and body temperature over 8.5 hours"></div>
+:::
+|||
+::: card win
+### <mark>Goal was 3 hours</mark>
+**T10:** every reading from 1.4 h to 8.5 h was **below 8 °C**
+:::
+::: card
+Coldest: 3.9 °C at 3.5 h
+
+Model said ≈ 5.7 h below 15 °C
+:::
+:::
+
+<p class="src">Measured 8:00 to 16:31. Filled points: 6 readings. Small open points: every hour, interpolated in a straight line between readings. [TBC: room temperature] Readings: A19.</p>
 
 ---
 
@@ -190,7 +215,7 @@ Goal met: ≤ 15 °C in 15 min
 |---|---|---|
 | **T3** Two gels, 40 mL in about 180 mL of water | From 28 °C: blue gel 12.9 °C in 6 min, white gel 19.2 °C in 18 min | <mark>Blue gel chosen</mark> |
 | **T5, T6** Lock, bottle in and out | Both work, but **only when glued** | Redesign the joints |
-| **T7** Cartridges on the core | About 1 mm gap; frozen, they expand and don't fit | Leave room for freezing |
+| **T7** Cartridges fitting | Bottle can't fit when cartridges are frozen with clip attached | Leave room for freezing |
 | **T8** Leak | Leaks at the clip hole, probably a print problem | Redesign the hole, test again |
 
 <p class="src">Left to right: T3 blue gel, T3 white gel, T4 fitting the parts. We redesign while the parts are on their way. All tests: A14, A15.</p>
@@ -268,17 +293,19 @@ Resizable version, in development
 ---
 
 <!-- .slide: class="band" -->
-## 06 — Each version fixed a real problem
+## 06 — v1 to v4: from a heavy set to a jacket
 
 <span class="rubric">2 · Testing and iteration</span>
 
 ::: cols
 ::: fit
-![v1 paper prototype](assets/v1.4-paper-proto.jpg)
+![v1 design](assets/v1.4-design.jpeg)
 :::
 ::: card small
 ### v1
-Bottle, jacket and packs: too heavy and bulky
+Steel bottle, hinged jacket and frozen packs, sold as one set
+
+**Still wrong:** too heavy, bulky and expensive
 :::
 |||
 ::: fit
@@ -286,7 +313,9 @@ Bottle, jacket and packs: too heavy and bulky
 :::
 ::: card small
 ### v2–v3
-Jacket around your bottle; first crystal look
+Goes around your own bottle, opens on top; first crystal look
+
+**Still wrong:** loose cartridges, gaps to the bottle
 :::
 |||
 ::: fit
@@ -294,19 +323,64 @@ Jacket around your bottle; first crystal look
 :::
 ::: card small
 ### v4
-Hinged cartridge chain with springs
-:::
-|||
-::: fit
-![v8 printed shell](assets/testing/T4-fit-shell.jpg)
-:::
-::: card win small
-### v8
-Half domes, gem lock, one-piece core and shell
+6 cartridges on a hinged chain, pressed on by leaf springs
+
+**Still wrong:** hard to print and to put together
 :::
 :::
 
-<p class="src">Between v1 and v2: cooling sticks, dropped (felt unsafe). v5–v7: easier to print, faster cooling, slimmer. Every problem and fix: A17.</p>
+<p class="src">Between v1 and v2: cooling sticks, dropped (felt unsafe, cold for far less time). Every problem and fix: A17.</p>
+
+---
+
+<!-- .slide: class="band" -->
+## 06 — v5 to v8: print, test, fix, repeat
+
+<span class="rubric">2 · Testing and iteration</span>
+
+::: cols
+::: fit cover
+![v5 print: cartridge and clip](assets/versions/v5.jpg)
+:::
+::: card small
+### v5
+First print: clips snap on, taller cartridges
+
+**Still wrong:** cap too tight, pins don't fit
+:::
+|||
+::: fit cover
+![v6 print: shell and screw cap](assets/versions/v6.jpg)
+:::
+::: card small
+### v6
+Looser thread, new hinge and pins
+
+**Still wrong:** slow cooling, wobble, bulky
+:::
+|||
+::: fit cover
+<video src="assets/versions/v7-mini.mp4" poster="assets/versions/v7-mini.jpg" controls muted loop playsinline preload="metadata"></video>
+:::
+::: card small
+### v7 + mini
+Thin ribbed face, slim; half-size mini to test tops
+
+**Still wrong:** flaps fall, cap misaligns
+:::
+|||
+::: fit
+<model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-final-assembled.glb" alt="v8 model" auto-rotate interaction-prompt="none" disable-zoom shadow-intensity="1" camera-orbit="30deg 65deg auto"></model-viewer>
+:::
+::: card small win
+### v8
+Half domes, gem lock, one-piece core and shell
+
+**Still wrong:** needs glue, leaks, frozen fit
+:::
+:::
+
+<p class="src">v5–v7: photos of our prints. v8: 3D model (colours stylised). Every problem and fix: A17.</p>
 
 ---
 
@@ -336,9 +410,9 @@ Google Form, S$5 deposit, hand-over in person
 
 video views
 |||
-<p>4.9%</p>
+<p>9</p>
 
-engagement
+comments
 :::
 ::: card
 ### Data → plan
@@ -430,16 +504,16 @@ Proof: refill, swirl. Measured 28.6 → 14.3 °C in 15 min.
 [TBC: mood board]
 :::
 |||
-::: ph-box
-[TBC: product diagram]
+::: fit
+![Functional diagram](assets/product-diagram.png)
 :::
 |||
-::: ph-box
-[TBC: promo poster]
+::: fit
+![Promo poster](assets/poster.png)
 :::
 :::
 
-<p class="src">Left: video draft, 60 s (the jacket in it is a concept image, not v8). Storyboard times: planned 30 s cut.</p>
+<p class="src">Video draft, 60 s. Video, diagram and poster show an earlier concept jacket, not v8. Storyboard times: planned 30 s cut.</p>
 
 ---
 
@@ -564,8 +638,8 @@ paid jackets to deliver
 3. Sell S$29 and S$39 at the Gala
 :::
 |||
-::: ph-box
-[TBC: QR to pre-order form]
+::: fit
+![QR code to the pre-order form](assets/qr-preorder.jpg)
 :::
 :::
 
@@ -575,7 +649,7 @@ Note: Then questions.
 
 <!-- .slide: class="title nodoodle annex" -->
 # Annex
-A1 Prototyping Canvas · A2 Architecture schematic · A3 BOM + supplier choice · A4 Gantt · A5 Risk register · A6 Feedback log · A7 Change requests · A8 Cooling model · A9 Print plan · A10 Prototype wall · A11 Colour and facet options · A12 Break-even and fixed costs · A13 Sales plan · A14 Tests done · A15 Tests still to do · A16 Channel evidence · A17 Version history · A18 All dimensions
+A1 Prototyping Canvas · A2 Architecture schematic · A3 BOM + supplier choice · A4 Gantt · A5 Risk register · A6 Feedback log · A7 Change requests · A8 Cooling model · A9 Print plan · A10 Prototype wall · A11 Colour and facet options · A12 Break-even and fixed costs · A13 Sales plan · A14 Tests done · A15 Tests still to do · A16 Channel evidence · A17 Version history · A18 All dimensions · A19 Hold-time readings
 
 <div class="decor bob pop" style="left:1080px;bottom:190px;width:85px;rotate:-14deg;--d:.4s"><img src="assets/decor/v10-cartridge.svg" alt=""></div>
 <div class="decor bob pop" style="left:1190px;bottom:205px;width:50px;rotate:10deg;--d:1.2s"><img src="assets/decor/v10-cartridge.svg" alt=""></div>
@@ -595,7 +669,7 @@ The jacket cools a 500 mL bottle to 15 °C in about 15 min and keeps it there fo
 Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 |||
 ### Result
-**Met, when swirled:** 14.3 °C in 15 min. Goal was ≤ 15 °C within 15 min. The 3 h hold has not been measured (T10).
+**Met, when swirled:** 14.3 °C in 15 min. Goal was ≤ 15 °C within 15 min. The 3 h hold is met too: 7.8 °C after 8.5 h (T10).
 :::
 
 ---
@@ -706,14 +780,15 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 ## A8 — Cooling: measured and model
 
 ::: cols w3-2
-| Minute | 0 | 5 | 10 | 15 | 20 |
-|---|---|---|---|---|---|
-| **T1 measured, swirled** (°C) | 28.6 | 24.5 | 22.5 | **14.3** | – |
-| M1 model, swirled (°C) | 30.0 | 25.0 | 21.2 | 18.3 | 16.0 |
-| M2 model, still (°C) | 30.0 | 26.0 | 22.8 | 20.2 | 18.0 |
+| Minute | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+|---|---|---|---|---|---|---|---|
+| **T1 measured, swirled** (°C) | 28.6 | 24.5 | 20.3 | **14.3** | 10.4 | 7.0 | – |
+| **T2 measured, still** (°C) | – | – | – | – | – | – | 15.5 |
+| M1 model, swirled (°C) | 30.0 | 25.0 | 21.2 | 18.3 | 16.0 | – | – |
+| M2 model, still (°C) | 30.0 | 26.0 | 22.8 | 20.2 | 18.0 | – | – |
 
 ::: card small
-**Read it fairly:** swirled every 5 min. 14.3 °C is the thermometer in the photo; an earlier log read 18.8 °C at 15 min. The model starts 1.4 °C warmer and uses 6 cartridges, the test 5. The model said 23 min to 15 °C. **T2**, not swirled: about 30 min; the model said 29. No no-jacket control was run.
+**Read it fairly:** swirled every 5 min. 14.3 °C is the thermometer in the photo; an earlier log read 22.5, 18.8 and 15.5 °C at 10, 15 and 20 min. The model starts 1.4 °C warmer and uses 6 cartridges, the test 5. The model said 23 min to 15 °C. **T2**, not swirled: 15.5 °C at 30 min; the model said 15 °C at 29. No no-jacket control was run.
 :::
 |||
 | Bottle (model, still) | Reaches 15 °C |
@@ -850,15 +925,16 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 | Code | Test | On | Pass line | Result |
 |---|---|---|---|---|
 | **T1** | Cool-down, swirled every 5 min | v8, 5 cartridges | ≤ 15 °C in 15 min | **Met:** 14.3 °C in 15 min |
-| **T2** | Cool-down, not swirled | v8, 5 cartridges | ≤ 15 °C in 15 min | **Missed:** about 30 min |
+| **T2** | Cool-down, not swirled | v8, 5 cartridges | ≤ 15 °C in 15 min | **Missed:** 15.5 °C at 30 min |
 | **T3** | Two gels, 40 mL in about 180 mL of water | Blue gel, white gel | Colder, sooner | From 28 °C: blue 12.9 °C in 6 min; white 19.2 °C in 18 min → **blue** |
-| **T4** | Parts fit | v5–v7 prints, mini | No wobble, no jam | Wobble and jam found → snug holes, more clearance |
-| **T5** | Locks, carried by the bottle | v8 | Jacket lifts with the bottle | **Only when glued:** parts fall apart → redesign |
+| **T4** | Parts fit | v5–v7, mini | No wobble, no jam | Wobble and jam → snug holes, clearance |
+| **T5** | Locks, carried by the bottle | v8 | Jacket lifts too | **Only when glued:** parts fall apart → redesign |
 | **T6** | Bottle slides in and out | v8 | Easy by hand | Easy, but parts fall off unless glued → redesign |
 | **T7** | Cartridges fit on the core | v8, ruler | Touch the wall | About 1 mm gap; **frozen: don't fit**, they expand |
-| **T8** | Leak, 1 h upside down | Cartridges | No leak | **Leaks** at the clip hole, probably a print problem → redesign |
-| **T9** | 1 m drop | First unit of a batch | Nothing breaks | Passed: survived |
-| **T12** | Target player uses the jacket | v8, 1 of 3–5 people | 4 of 5 in under 60 s | One buyer tried it: "heavy" |
+| **T8** | Leak, 1 h upside down | Cartridges | No leak | **Leaks** at the clip hole → redesign |
+| **T9** | 1 m drop | First unit | Nothing breaks | Passed: survived |
+| **T10** | Hours at or below 15 °C | 8.5 h, 6 reads | 3 h | **Met:** 7.8 °C at 8.5 h |
+| **T12** | Target player uses the jacket | v8, 1 person | 4 of 5 in under 60 s | One buyer tried it: "heavy" |
 
 <p class="src">Also modelled in Excel (A8): M1 swirled, M2 still, M3 hours cold, M4 sticks vs jacket, M5 bottle widths.</p>
 
@@ -869,7 +945,6 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 
 | Code | Test | Pass line (proposed) | Why |
 |---|---|---|---|
-| **T10** | Hours at or below 15 °C | 3 h | Only a model so far (≈ 5.7 h) |
 | **T11** | Weigh with and without frozen cartridges | ≤ 700 g | "Too heavy": #1 reason not to buy |
 | **T12** | 2–4 more target players load, close and carry it unaided | 4 of 5 in under 60 s | Only one buyer has tried it |
 | **T13** | Real 2 h session with one refill | ≤ 15 °C at hour 2 and after the refill | Proves the promise |
@@ -939,3 +1014,21 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 | Pin hole | **4.3 mm for a 4.0 mm pin** | 0.15 mm play: fixed the wobble of the first prints |
 | Width across corners | **141.6 mm** | Slim 65 mm version, after "too bulky" feedback |
 | Half domes open | **about 9° apart** | Enough for the bottle to come out |
+
+---
+
+<!-- .slide: class="band annex nodoodle" -->
+## A19 — Hold-time readings (T10)
+
+| Measured at | 8:00 | 9:24 | 10:24 | 11:27 | 14:31 | 16:31 |
+|---|---|---|---|---|---|---|
+| Hours | 0.0 | 1.4 | 2.4 | 3.5 | 6.5 | 8.5 |
+| **Water** (°C) | 28.0 | 4.7 | 4.5 | 3.9 | 5.0 | 7.8 |
+| **Body** (°C) | 28.0 | 4.5 | 4.6 | 3.6 | 4.5 | 9.0 |
+
+| Interpolated, hour | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Water (°C) | 11.4 | 4.6 | 4.2 | 4.1 | 4.5 | 4.8 | 5.7 | 7.1 |
+| Body (°C) | 11.2 | 4.6 | 4.0 | 3.8 | 4.1 | 4.3 | 5.6 | 7.8 |
+
+<p class="src">Interpolated = a straight line between the two nearest readings, not measured. Hour 1 is probably too warm: nothing was read between 8:00 and 9:24, and water cools fastest at the start (T1).</p>

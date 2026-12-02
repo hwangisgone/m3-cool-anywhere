@@ -11,17 +11,16 @@ Put pictures in `assets/` with the names below. Tell Claude when they are in, or
 :::
 ```
 
-## 1. Orange boxes on main slides (5 left)
+## 1. Orange boxes on main slides (3 left)
 
 - [ ] **08** Mood board → `moodboard.jpg`. Must show 3–5 colours with hex, 1–2 typefaces, customer in setting, textures, 3 tone words
-- [ ] **08** Product diagram (Iris's, from Drive) → `product-diagram.png`. Max 6 callouts. The one on TikTok shows an old design (threaded collar, aluminium layer)
-- [ ] **08** Poster → `poster.png`. Headline of 7 words or fewer, hero image, one proof or price, QR
+- [ ] **04** Room temperature in the long test (T10)
 - [ ] **11** Which AI tool made the promo video, logo and social posts. The video has an AI sparkle mark, so it must be disclosed
-- [ ] **12** QR code to the pre-order form → `qr-preorder.png`
 
 ## 2. Check these before presenting
 
-- [ ] **T1 readings:** 14.3 °C at 15 min is used everywhere. The readings at 5 and 10 min (24.5, 22.5) come from the old log, which had 18.8 at 15 min, so the curve now drops 8 °C in the last 5 min. Were 5 and 10 min from the same run? A8 mentions the 18.8
+- [ ] **T1 readings (changed 2 Dec, 4 pm):** 20.3 °C at 10, 10.4 at 20 and 7 at 25 min are entered as you gave them. The old log said 22.5, 18.8 and 15.5 °C at 10, 15 and 20 min. Are the new ones thermometer readings? If they are estimates, 04 and A8 must not say "measured". 7 °C is about the cartridge temperature in the photo (6.9 °C)
+- [ ] **T2:** 15.5 °C at 30 min is the only reading. Claude didn't make up points in between; the dotted line joins T1's start (28.6) to the end. Send T2's real start and any readings. The old note said the top stays at 24–25 °C unswirled
 - [ ] **Deposits were paid on 2 and 4 Nov** (two of the screenshots; the first has no date), when v1 was being sold. The deck says they are for the S$39 jacket + bottle. Do those buyers know they get v8 now?
 - [ ] **Deposits and feedback:** B1–B4 are four people, three paid. The deck says exactly that and doesn't say who paid, so nothing is assigned at random
 - [ ] **Foam:** read as S$4.53 for 120 cm × 1 m, and 44 × 30 cm per jacket (π × 14 cm = 44), so 8 per metre = S$0.57. Shop and delivery days (Shopee, 5 days) are kept from the old listing. Is the 30 cm right? The jacket is 18 cm tall
@@ -38,7 +37,8 @@ Put pictures in `assets/` with the names below. Tell Claude when they are in, or
 - [ ] **v8 photos**: `v8-photo.jpg` (title, 02), `v8-open.jpg`, `v8-locked.jpg` (02)
 - [ ] **Video** is in (08), but it is 60 s and landscape (1280 × 720). The rubric wants 9:16, 15–45 s, captions
 - [ ] **Promo doesn't match v8:** the video and diagram show an older jacket, and one says "CoolingAnywhere"
-- [ ] **Poster headline** "Still ice-cold at hour 3" isn't measured (T10); the proof line in the brief is updated
+- [ ] **Poster price** says "S$29 early-bird, planned regular price S$39, save S$10" and "5% off group orders". The deck says S$29 = jacket only, S$39 = with bottle, and has no group discount. Fix one of them
+- [ ] **Poster, diagram and storyline** say "CoolingAnywhere" and show an older jacket with a threaded collar; the poster has no QR, and the diagram is a flowchart, not numbered parts (max 6 callouts)
 
 ## 4. Claude wrote these from your files: please confirm
 
@@ -50,7 +50,11 @@ Put pictures in `assets/` with the names below. Tell Claude when they are in, or
 ## 5. Other facts
 
 - [ ] Room temperature in the 30 Nov test (A8). T3 started at 28 °C, room temperature
-- [ ] T10 hold time: TBD · T13 real session: not done yet
+- [ ] T13 real session: not done yet
+- [ ] **T10 long test:** was "28 / 4.7 ..." the water and "body" the bottle or the jacket? Date, room temperature, number of cartridges, indoors, swirled, same water all day? The deck says "Water" and "Body"
+- [ ] **v8 picture:** send as `assets/versions/v8.jpg`; 06 shows the 3D model until then
+- [ ] **Storyline picture** (`assets/storyline.jpg`) isn't on a slide: it shows the old collar. Use it on 08 instead of the six text frames?
+- [ ] Scan the QR code on 12 with a phone before presenting
 - [ ] How each buyer found us; any "no" with a reason (A6)
 - [ ] Posts per week (A13)
 - [ ] Owners for the Gantt (A4) and risks (A5)
