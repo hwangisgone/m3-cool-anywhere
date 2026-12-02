@@ -71,7 +71,7 @@ have no access to a dispenser with cool water
 | Since Milestone 2 we heard | So we |
 |---|---|
 | Main worry: technical feasibility | Built a **printed prototype** and measured it |
-| <mark>Too heavy or bulky</mark>: #1 reason not to buy | Slim 65 mm jacket; weight target ≤ 700 g |
+| <mark>Too heavy or bulky</mark>: #1 reason not to buy | Slim 65 mm jacket; weight target ~ 700 g |
 | Price named: **S$10–40** | **S$29** jacket only, **S$39** with bottle |
 
 Note: Stats: Round 1 survey, 21 sports players. Reasons, price, hassle: Round 3 pre-order survey, 9 people. V1 was S$49, pre-order S$39. Also compared two cooling gels (T4), and many prints failed on the way (annex A10).
@@ -102,11 +102,17 @@ Freeze → open the half domes → cartridges and bottle in → close, slide the
 :::
 ::: card small
 ### Material
-**PETG** cartridges: tough when frozen · **PLA** shell: fast to print · **Water gel, no salt**: gentler on the cartridges
+**PETG** cartridges: tough when frozen
+
+**PLA** shell: fast to print
 :::
 ::: card small
 ### Aesthetic
-**Crystal** facets · **off-white** reflects the sun · **ice-blue**: cold
+**Crystal** facets
+
+**off-white shell color** reflects the sun
+
+**ice-blue cartridges color**: cold
 :::
 :::
 
@@ -143,7 +149,7 @@ Note: Drawn to scale, jacket without the hinge. 3D colours, lines and top facets
 
 ::: fit
 <model-viewer environment-image="assets/studio.hdr" exposure="0.6" shadow-softness="0.8" src="assets/v8-parts.glb?v=1" alt="All parts of the v8 jacket" interaction-prompt="none" shadow-intensity="0" camera-orbit="0deg 78deg 2.2m" field-of-view="11.6deg" min-field-of-view="4deg" max-camera-orbit="auto auto 4m">
-<button class="hs d" slot="hotspot-p1" data-position="-0.952 -0.047 0.000" data-normal="0 0 1" style="--dx:-32px;--len:60px"><span><b>Gem lock</b>holds both halves</span></button>
+<button class="hs d" slot="hotspot-p1" data-position="-0.952 -0.047 0.000" data-normal="0 0 1" style="--dx:-32px;--len:60px"><span><b>Gem lock</b>lock the cap to carry</span></button>
 <button class="hs u" slot="hotspot-p2" data-position="-0.936 0.070 0.000" data-normal="0 0 1" style="--dx:10px;--len:95px"><span><b>Hinge pins</b>let the halves swing</span></button>
 <button class="hs d" slot="hotspot-p3" data-position="-0.897 -0.060 0.000" data-normal="0 0 1" style="--dx:95px;--len:130px"><span><b>Half domes</b>open on top for the bottle</span></button>
 <button class="hs u" slot="hotspot-p4" data-position="-0.745 0.030 0.000" data-normal="0 0 1" style="--dx:0px;--len:130px"><span><b>Bottle</b>500 mL, aluminium</span></button>
@@ -581,16 +587,28 @@ Note: Payment by PayNow, no fee: S$5 deposit, balance on hand-over. Fixed cost S
 :::
 ::: card small
 ### Where we used it
-**Claude:** transcripts, thermal model, CAD, plans, slides · **ChatGPT:** concept images · **Promo:** [TBC: which AI tool]
+**Claude:** transcripts, calculate thermal model, 3D modeling with OpenSCAD, slides
+
+**ChatGPT:** concept images
+
+**Kling AI:** Demo video
+
+**Google Flow:** Promotional video
+
+**Gemini:** Note ideas
 :::
 |||
 ::: card side
 ### Ethics
-- **Authorship:** we decide and test
-- **Privacy:** names removed
-- **Bias:** small samples, one hands-on user
-- **Safety:** only the bottle touches the drink
-- **Environment:** reusable; failed prints are waste
+- **Authorship:** AI generates ideas; our team selects, modifies, and tests before implementation
+
+- **Privacy:** All PII, including team names, is manually removed before sharing with AI
+
+- **Bias:** Surveyed 23 sport players, but a small sample and one hands-on user limit representation
+
+- **Safety:** User safety and concerns come before AI suggestions; only the bottle touches drinking water
+
+- **Environment:** Reusable design; smaller prototype models are used for testing to reduce 3D printing waste
 :::
 :::
 
@@ -901,7 +919,7 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 | **Awareness** | TikTok @coolanywhere_biangbiang, Facebook Coolanywhere, sports clubs and friends, then the Gala |
 | **Purchase** | Google Form pre-order |
 | **Model** | Direct sale: S$29 jacket, S$39 with bottle, spare cartridges planned; leaking cartridge replaced free |
-| **Payment, delivery** | PayNow or bank transfer: S$5 deposit, balance on hand-over in person, December; refund if they ask |
+| **Payment, delivery** | PayNow or bank transfer: S$5 deposit, balance on deliver in person, December; refund if they ask |
 | **Posting rhythm** | [TBC: posts per week] |
 | **Goal** | 5 paid orders at 50% margin or more; 3 so far |
 

@@ -61,7 +61,7 @@
     gantt: () => {
       const rows = [
         ['Order parts', 2, 4, 'Shopee 2–5 days, gel in stock', false], ['Redesign', 2, 4, 'joints, leak, frozen fit, while parts ship', false], ['Print 4–5 jackets', 4, 14, 'two printers, about 3 a week: the critical path', true],
-        ['Assemble, check, deliver', 7, 14, 'hand-over in person', false], ['Gala', 14, 19, '14–18 Dec', false]];
+        ['Assemble, check, deliver', 7, 14, 'deliver in person', false], ['Gala', 14, 19, '14–18 Dec', false]];
       return {
         grid: { left: 350, right: 40, top: 46, bottom: 10 },
         xAxis: { type: 'value', position: 'top', min: 2, max: 19, interval: 2, axisLabel: text(25, { color: MUTED, formatter: v => v > 18 ? '' : v + ' Dec' }), splitLine: { lineStyle: { color: GRID, width: 2 } }, axisLine: { show: false }, axisTick: { show: false } },
