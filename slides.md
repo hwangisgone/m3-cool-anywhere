@@ -181,7 +181,7 @@ Note: 3D colours and lines are stylised. Foam is drawn from its size (6 mm); eve
 
 **Test 2:** leave it still
 
-Both: v8, 500 mL of water, 5 frozen cartridges
+Both: v8, 500 mL of water, 6 frozen cartridges
 :::
 |||
 ::: fit
