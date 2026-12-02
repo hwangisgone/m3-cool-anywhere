@@ -304,9 +304,9 @@ Note: Left to right: T4 blue gel, T4 white gel, T5 fitting the parts. We redesig
 :::
 ::: card small
 ### v1
-**Asked:** water warm in an hour (16 of 21)
+First iteration, only idea
 
-**Changed:** bottle, jacket and frozen packs as one set
+Bottle, jacket and frozen packs as one set
 :::
 |||
 ::: fit
@@ -324,7 +324,7 @@ Note: Left to right: T4 blue gel, T4 white gel, T5 fitting the parts. We redesig
 :::
 ::: card small
 ### v4
-**Our test:** loose cartridges, gaps to the bottle
+**Problems:** loose cartridges, gaps to the bottle
 
 **Changed:** hinged chain, pressed on by springs
 :::
@@ -346,7 +346,7 @@ Note: Between v1 and v2: cooling sticks, dropped (felt unsafe, cold for far less
 ![v5 print: cartridge and clip](assets/versions/v5.jpg)
 :::
 ::: card small
-### v5
+### v5: first 3D printed version
 **Our test:** hard to put together
 
 **Changed:** clips snap on, taller cartridges
@@ -367,9 +367,9 @@ Note: Between v1 and v2: cooling sticks, dropped (felt unsafe, cold for far less
 :::
 ::: card small
 ### v7 + mini
-**Asked:** less bulky; no cap to twist
+**Customer asked:** less bulky, easier to open
 
-**Changed:** slim jacket; mini to test tops
+**Changed:** slimmer jacket, replaced twisting mechanism with hinge open for the cap
 :::
 |||
 ::: fit cover
@@ -377,9 +377,9 @@ Note: Between v1 and v2: cooling sticks, dropped (felt unsafe, cold for far less
 :::
 ::: card small win
 ### v8
-**Asked:** no cap to twist; no leaks
+**Customer asked:** should be easy to carry
 
-**Changed:** half domes, lock; leak redesign next
+**Changed:** added a lock; will redesign next
 :::
 :::
 
