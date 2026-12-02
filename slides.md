@@ -653,7 +653,24 @@ Note: Then questions.
 
 <!-- .slide: class="title nodoodle annex" -->
 # Annex
-A1 Prototyping Canvas · A2 Architecture schematic · A3 BOM + supplier choice · A4 Gantt · A5 Risk register · A6 Feedback log · A7 Change requests · A8 Cooling model · A9 Print plan · A10 Prototype wall · A11 Colour and facet options · A12 Break-even and fixed costs · A13 Sales plan · A14 Tests done · A15 Tests still to do · A16 Channel evidence · A17 Version history · A18 All dimensions · A19 Hold-time readings
+A1 Prototyping Canvas
+A2 Architecture schematic
+A3 BOM + supplier choice
+A4 Gantt
+A5 Risk register
+A6 Feedback log
+A7 Change requests
+A8 Cooling model
+A9 Print plan
+A10 Prototype wall
+A11 Colour and facet options
+A12 Break-even and fixed costs
+A13 Sales plan
+A14 Tests done
+A15 Tests still to do
+A16 Channel evidence
+A17 Version history
+A18 All dimensions
 
 <div class="decor bob pop" style="left:1080px;bottom:190px;width:85px;rotate:-14deg;--d:.4s"><img src="assets/decor/v10-cartridge.svg" alt=""></div>
 <div class="decor bob pop" style="left:1190px;bottom:205px;width:50px;rotate:10deg;--d:1.2s"><img src="assets/decor/v10-cartridge.svg" alt=""></div>
@@ -726,8 +743,6 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 
 ::: card
 **Critical path:** order parts and redesign (2–3 Dec) → print (4–13 Dec) → assemble, check, deliver → Gala (14–18 Dec)
-
-**Owners:** [TBC: order / print / assemble and check / deliver / Gala]
 :::
 
 ---
