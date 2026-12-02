@@ -643,7 +643,7 @@ paid jackets to deliver
 :::
 |||
 ::: fit
-![QR code to the pre-order form](assets/qr-preorder.jpg)
+![QR code to the pre-order form](assets/qr_payment.jpg)
 :::
 :::
 
