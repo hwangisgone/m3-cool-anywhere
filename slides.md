@@ -647,8 +647,6 @@ paid jackets to deliver
 :::
 :::
 
-<button class="pdf-btn" onclick="exportPDF()">Export PDF</button>
-
 Note: Then questions.
 
 ---
@@ -1066,3 +1064,5 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 | **Water** (°C) | 28.0 | 5.0 | 4.5 | 3.9 | 5.0 | 7.8 |
 
 <p class="src">Times rounded down to the whole hour; hour 1 rounded from 4.7 °C.</p>
+
+<button class="pdf-btn" onclick="exportPDF()">Export PDF</button>

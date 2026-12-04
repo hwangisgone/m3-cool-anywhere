@@ -278,7 +278,7 @@ html[data-cards="crystal"] .reveal section.bleed model-viewer{clip-path:none;}
 .reveal .scale .a4{width:378px;height:535px;background:#f3f8ff;border:3px solid var(--pale);}
 .reveal .scale .jacket{width:256px;height:317px;background:var(--blue);clip-path:polygon(12% 0,88% 0,100% 14%,100% 94%,92% 100%,8% 100%,0 94%,0 14%);}
 .reveal .scale .bottle{width:117px;height:369px;background:var(--ice);border-radius:44px 44px 14px 14px;}
-/* Export PDF button (slide 12); hidden in the PDF itself */
+/* Export PDF button (last slide); hidden in the PDF itself */
 .reveal .pdf-btn{position:absolute;right:60px;bottom:70px;z-index:5;font:inherit;font-size:26px;font-weight:700;color:#fff;background:var(--navy);border:0;border-radius:12px;padding:14px 28px;cursor:pointer;}
 .reveal .pdf-btn:hover{background:var(--blue);}
 @media print{.reveal .pdf-btn{display:none !important;}}
@@ -381,6 +381,24 @@ function decorate(){
   });
 }
 
+// Print view: 3D models only draw while on screen and Chrome often prints their canvas blank.
+// So load each one, show it on screen, take a picture of it and put that picture behind the model.
+async function snapshotModels(){
+  await customElements.whenDefined('model-viewer');
+  for(const mv of document.querySelectorAll('.reveal model-viewer')){
+    try{
+      mv.removeAttribute('auto-rotate'); mv.loading='eager';
+      mv.scrollIntoView({block:'center'});
+      if(!mv.loaded) await new Promise(r=>{mv.addEventListener('load',r,{once:true}); setTimeout(r,20000);});
+      await new Promise(r=>setTimeout(r,800)); // environment and a few frames
+      const url=mv.toDataURL('image/png');
+      mv.style.backgroundImage=`url("${url}"), radial-gradient(circle at 50% 45%,#9fd0ff 0,#5c9fe4 55%,#1b72cf 100%)`;
+      mv.style.backgroundSize='contain, auto'; mv.style.backgroundPosition='center'; mv.style.backgroundRepeat='no-repeat';
+    }catch(e){ console.warn('3D snapshot failed',e); }
+  }
+  window.scrollTo(0,0);
+}
+
 // Export PDF: open the print view in a new tab; it opens the print dialog by itself (choose "Save as PDF")
 function exportPDF(){ window.open(location.pathname+'?print-pdf&autoprint'+location.hash,'_blank'); }
 
@@ -401,7 +419,9 @@ fetch(new URLSearchParams(location.search).get('md')||'slides.md',{cache:'no-sto
     plugins:[RevealMarkdown,RevealNotes]
   });
   Reveal.on('ready',()=>{ decorate(); setupCharts(); Reveal.layout(); Reveal.sync();
-    if(/[?&]autoprint/.test(location.search)) setTimeout(()=>window.print(),2500); });
+    if(/[?&]print-pdf/.test(location.search)){
+      setTimeout(()=>snapshotModels().then(()=>{ if(/[?&]autoprint/.test(location.search)) setTimeout(()=>window.print(),500); }),1000);
+    } });
   // K flips rounded <-> crystal cards while presenting
   Reveal.addKeyBinding({keyCode:75,key:'K',description:'Switch card style'},()=>{const h=document.documentElement;h.dataset.cards=h.dataset.cards==='crystal'?'rounded':'crystal';});
 });
