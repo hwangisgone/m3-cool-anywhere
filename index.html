@@ -278,6 +278,11 @@ html[data-cards="crystal"] .reveal section.bleed model-viewer{clip-path:none;}
 .reveal .scale .a4{width:378px;height:535px;background:#f3f8ff;border:3px solid var(--pale);}
 .reveal .scale .jacket{width:256px;height:317px;background:var(--blue);clip-path:polygon(12% 0,88% 0,100% 14%,100% 94%,92% 100%,8% 100%,0 94%,0 14%);}
 .reveal .scale .bottle{width:117px;height:369px;background:var(--ice);border-radius:44px 44px 14px 14px;}
+/* Export PDF button (slide 12); hidden in the PDF itself */
+.reveal .pdf-btn{position:absolute;right:60px;bottom:70px;z-index:5;font:inherit;font-size:26px;font-weight:700;color:#fff;background:var(--navy);border:0;border-radius:12px;padding:14px 28px;cursor:pointer;}
+.reveal .pdf-btn:hover{background:var(--blue);}
+@media print{.reveal .pdf-btn{display:none !important;}}
+html.reveal-print .reveal .pdf-btn{display:none !important;}
 /* no motion in the PDF, or when the computer asks for less motion */
 @media print{.reveal *,.reveal *::before,.reveal *::after{animation:none !important;}}
 html.reveal-print .reveal *,html.reveal-print .reveal *::before,html.reveal-print .reveal *::after{animation:none !important;}
@@ -320,7 +325,7 @@ function expandHelpers(md){
 }
 
 function decorate(){
-  const top=[...document.querySelectorAll('.reveal .slides>section')];
+  const top=[...document.querySelectorAll('.reveal .slides section')].filter(s=>!s.parentElement.closest('section'));
   const main=top.filter(s=>!s.classList.contains('annex'));
   // pages: consecutive slides with the same "NN —" number count as one page (e.g. the timeline steps)
   const keyOf=s=>{const h=s.querySelector('h1,h2');const m=h&&h.textContent.match(/^\s*([0-9]{2})\s*[—–-]/);return m?m[1]:s;};
@@ -352,7 +357,7 @@ function decorate(){
       sec.prepend(head); sec.insertBefore(body, notes||null);
     }
     // labels, doodles and the white panel card sit on the slide itself, not in the content area
-    sec.querySelectorAll('.rubric,.decor,.panel-card').forEach(el=>{
+    sec.querySelectorAll('.rubric,.decor,.panel-card,.pdf-btn').forEach(el=>{
       const p=el.parentElement; sec.insertBefore(el, sec.querySelector('aside.notes'));
       if(p && p.tagName==='P' && !p.textContent.trim() && !p.children.length) p.remove();
     });
@@ -376,6 +381,9 @@ function decorate(){
   });
 }
 
+// Export PDF: open the print view in a new tab; it opens the print dialog by itself (choose "Save as PDF")
+function exportPDF(){ window.open(location.pathname+'?print-pdf&autoprint'+location.hash,'_blank'); }
+
 fetch(new URLSearchParams(location.search).get('md')||'slides.md',{cache:'no-store'}).then(r=>r.text()).then(md=>{
   setCards(md);
   const sec=document.createElement('section');
@@ -392,7 +400,8 @@ fetch(new URLSearchParams(location.search).get('md')||'slides.md',{cache:'no-sto
     transition:'fade',transitionSpeed:'fast',autoAnimateDuration:.7,
     plugins:[RevealMarkdown,RevealNotes]
   });
-  Reveal.on('ready',()=>{ decorate(); setupCharts(); Reveal.layout(); Reveal.sync(); });
+  Reveal.on('ready',()=>{ decorate(); setupCharts(); Reveal.layout(); Reveal.sync();
+    if(/[?&]autoprint/.test(location.search)) setTimeout(()=>window.print(),2500); });
   // K flips rounded <-> crystal cards while presenting
   Reveal.addKeyBinding({keyCode:75,key:'K',description:'Switch card style'},()=>{const h=document.documentElement;h.dataset.cards=h.dataset.cards==='crystal'?'rounded':'crystal';});
 });

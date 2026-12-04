@@ -74,7 +74,7 @@ have no access to a dispenser with cool water
 | <mark>Too heavy or bulky</mark>: #1 reason not to buy | Slim 65 mm jacket; weight target ~ 700 g |
 | Price named: **S$10–40** | **S$29** jacket only, **S$39** with bottle |
 
-Note: Stats: Round 1 survey, 21 sports players. Reasons, price, hassle: Round 3 pre-order survey, 9 people. V1 was S$49, pre-order S$39. Also compared two cooling gels (T4), and many prints failed on the way (annex A10).
+Note: Stats: Round 1 survey, 21 sports players. Reasons, price, hassle: Round 3 pre-order survey, 9 people. V1 was S$49, pre-order S$39. Also compared two cooling gels (T4), and many prints failed on the way (annex A11).
 
 ---
 
@@ -136,7 +136,7 @@ Note: Left is the 3D model (colours, lines and top facets stylised, clips not sh
 <div class="scale"><div><i class="a4"></i><b>A4 paper</b><span>21 × 30 cm</span></div><div><i class="jacket"></i><b>Jacket</b><span>14 × 18 cm</span></div><div><i class="bottle"></i><b>500 mL bottle</b><span>6.5 × 20.5 cm</span></div></div>
 :::
 
-<p class="src">All dimensions: A18</p>
+<p class="src">All dimensions: A19</p>
 
 Note: Drawn to scale, jacket without the hinge. 3D colours, lines and top facets are stylised.
 
@@ -198,7 +198,7 @@ Both: v8, 500 mL of water, 6 frozen cartridges
 :::
 :::
 
-<p class="src">Readings: A8 · All tests: A14, A15</p>
+<p class="src">Readings: A9 · All tests: A15, A16</p>
 
 Note: Test 2 missed the goal: 15.5 °C at 30 min. Only its end was read; the dotted line joins it to test 1's start.
 
@@ -226,7 +226,7 @@ Note: Test 2 missed the goal: 15.5 °C at 30 min. Only its end was read; the dot
 :::
 :::
 
-<p class="src">Readings: A19</p>
+<p class="src">Readings: A20</p>
 
 Note: The dashed first 30 minutes are test 1's curve. Times are rounded down to the whole hour.
 
@@ -258,7 +258,7 @@ Note: The dashed first 30 minutes are test 1's curve. Times are rounded down to 
 | **T8** Cartridges fitting | Bottle can't fit when cartridges are frozen with clip attached | Leave room for freezing |
 | **T9** Leak | Leaks at the clip hole, probably a print problem | Redesign the hole, test again |
 
-<p class="src">All tests: A14, A15</p>
+<p class="src">All tests: A15, A16</p>
 
 Note: Left to right: T4 blue gel, T4 white gel, T5 fitting the parts. We redesign while the parts are on their way.
 
@@ -336,7 +336,7 @@ Bottle, jacket and frozen packs as one set
 :::
 :::
 
-<p class="src">Every problem and fix: A17 · Who asked what: A6, A7</p>
+<p class="src">Every problem and fix: A18 · Who asked what: A7, A8</p>
 
 Note: Between v1 and v2: cooling sticks, dropped (felt unsafe, cold for far less time).
 
@@ -389,7 +389,7 @@ Note: Between v1 and v2: cooling sticks, dropped (felt unsafe, cold for far less
 :::
 :::
 
-<p class="src">Every problem and fix: A17 · Who asked what: A6, A7</p>
+<p class="src">Every problem and fix: A18 · Who asked what: A7, A8</p>
 
 Note: All photos are our prints. v8 still needs glue, leaks at the clip hole, and frozen cartridges don't fit.
 
@@ -435,7 +435,7 @@ No pre-order from posting so far
 :::
 :::
 
-<p class="src">Sales plan: A13 · Evidence: A16</p>
+<p class="src">Sales plan: A14 · Evidence: A17</p>
 
 Note: Screenshots 2 Dec, 1 pm; comments include our own replies. Survey: Round 1, 21 players.
 
@@ -539,7 +539,7 @@ Note: The video is a 60 s draft. Video, storyboard, diagram and poster show an e
 
 <div class="chart gantt" data-chart="gantt" role="img" aria-label="Plan to the Gala, 2 to 18 December"></div>
 
-<p class="src">Print plan: A9 · BOM and suppliers: A3 · Risks: A5</p>
+<p class="src">Print plan: A10 · BOM and suppliers: A4 · Risks: A6</p>
 
 Note: At about 3 jackets a week we can make the three paid units and one or two more before the Gala. Gel powder is in stock. Risks: printer time (two printers), cooling (promise only what we measured). Fulfilment: in person, PayNow balance on collection.
 
@@ -567,9 +567,9 @@ Note: At about 3 jackets a week we can make the three paid units and one or two 
 :::
 :::
 
-<p class="src">Bottle: S$5.45. Cost breakdown: A3.</p>
+<p class="src">Bottle: S$5.45. Cost breakdown: A4.</p>
 
-Note: Payment by PayNow, no fee: S$5 deposit, balance on hand-over. Fixed cost S$146.45 (prototyping + poster estimate) is back after 9 jackets or 7 sets (A12). Even with 30% scrap the jacket margin is 56.2%.
+Note: Payment by PayNow, no fee: S$5 deposit, balance on hand-over. Fixed cost S$146.45 (prototyping + poster estimate) is back after 9 jackets or 7 sets (A13). Even with 30% scrap the jacket margin is 56.2%.
 
 ---
 
@@ -647,6 +647,8 @@ paid jackets to deliver
 :::
 :::
 
+<button class="pdf-btn" onclick="exportPDF()">Export PDF</button>
+
 Note: Then questions.
 
 ---
@@ -657,21 +659,23 @@ A1 Prototyping Canvas
 
 A2 Architecture schematic
 
-A3 BOM + supplier choice
+A3 Supplier quotes
 
-A4 Gantt
+A4 BOM + supplier choice
 
-A5 Risk register
+A5 Gantt
 
-A6 Feedback log
+A6 Risk register
 
-A7 Change requests
+A7 Feedback log
 
-A8 Cooling model
+A8 Change requests
 
-A9 Print plan
+A9 Cooling model
 
-A10 Prototype wall
+A10 Print plan
+
+A11 Prototype wall
 
 <div class="decor bob pop" style="left:1080px;bottom:190px;width:85px;rotate:-14deg;--d:.4s"><img src="assets/decor/v10-cartridge.svg" alt=""></div>
 <div class="decor bob pop" style="left:1190px;bottom:205px;width:50px;rotate:10deg;--d:1.2s"><img src="assets/decor/v10-cartridge.svg" alt=""></div>
@@ -705,7 +709,9 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 :::
 |||
 ::: card
-**Make:** shell, top, cartridges, clips, lock · **Buy:** foam, gel powder, bottle
+**Make:** shell, top, cartridges, clips, lock
+
+**Buy:** foam, gel powder, bottle
 
 **Chunks:** Shell (shell with core, two half domes) · Cooling (cartridges, gel, plugs) · Holding (clips, pins, springs) · Insulation (foam) · Lock (hinge pins, knob, slider, post)
 
@@ -716,7 +722,24 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A3 — BOM and supplier choice
+## A3 — Supplier quotes
+
+| Part | Shopee | Taobao | Pinduoduo |
+|---|---|---|---|
+| PETG, per kg | **16.30 · 2 days** | 10.10 + 2.66 shipping · 7 days | 7.00 · 25 days |
+| PLA, per kg | **16.70 · 2 days** | 15.60 + 2.66 shipping · 25 days | 9.80 · 7 days |
+| Insulation foam | **4.53 per 120 × 100 cm (8 jackets) · 5 days** | 1.46 + 1.20 shipping per 40 × 100 cm (2 jackets) · 7 days | – |
+
+::: card win small
+**Chosen: Shopee.** The Gala date is fixed, so we chose speed over the lowest price.
+:::
+
+<p class="src">Prices in S$. Chosen supplier in bold. Full costs: A4.</p>
+
+---
+
+<!-- .slide: class="band annex nodoodle" -->
+## A4 — BOM and supplier choice
 
 | Part | Qty per jacket | Make/buy | S$ | Source | MOQ | Lead time |
 |---|---|---|---|---|---|---|
@@ -725,20 +748,16 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 | Scrap 10% on prints | | | 0.84 | | | |
 | Insulation foam, 44 × 30 cm | 1 piece | Buy | 0.57 | Shopee, 4.53 per 120 × 100 cm | 1 m | 5 days |
 | Gel powder | 2 packs | Buy | 0.14 | Taobao, 3.41 | 50 packs | In stock; 7 days to reorder |
-| Packaging (estimate) | 1 | Buy | 1.00 | [TBC] | [TBC] | [TBC] |
+| Packaging (estimate) | 1 | Buy | 1.00 | Shopee | 5 boxes | 3 days |
 | **Jacket unit cost** | | | **11.00** | | | |
 | 500 mL aluminium bottle (S$39 option) | 1 | Buy | 5.45 | Shopee | 1 | 3 days |
-
-::: card small
-**Quotes (S$, + shipping):** PETG per kg: Shopee 16.30, 2 days · Taobao 10.10 + 2.66, 7 days · Pinduoduo 7.00, 25 days. PLA per kg: Shopee 16.70, 2 days · Taobao 15.60 + 2.66, 25 days · Pinduoduo 9.80, 7 days. Foam: Shopee 4.53 per 120 × 100 cm, 8 jackets · Taobao 1.46 + 1.20 per 40 × 100 cm, 2 jackets, 7 days. The Gala date is fixed, so we chose speed.
-:::
 
 <p class="src">Model costs from sliced grams and shop prices, not receipts. Foam: around a 14 cm jacket (44 cm) × 30 cm. Printer time, student labour and glue not costed.</p>
 
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A4 — WBS and Gantt
+## A5 — WBS and Gantt
 
 <div class="chart gantt" data-chart="gantt" role="img" aria-label="Plan to the Gala, 2 to 18 December"></div>
 
@@ -749,22 +768,22 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A5 — Risk register
+## A6 — Risk register
 
-| Risk | Likelihood | Impact | Owner | Mitigation |
-|---|---|---|---|---|
-| Printer time runs out | High | High | [TBC] | Two printers; batch cartridges; book slots early |
-| Cooling misses the target | Med | High | [TBC] | Promise measured numbers only; "swirl" in the instructions |
-| Cartridge leaks: found at the clip hole (T9) | High | High | [TBC] | Redesign the hole; test every unit; replace leaking cartridges free |
-| Parts fall apart without glue (T6, T7) | High | High | [TBC] | Redesign the joints; glue v8 until then |
-| Frozen cartridges expand and don't fit (T8) | High | High | [TBC] | Leave room for freezing |
-| Unit cost over the price limit | Med | Med | [TBC] | Weekly BOM review; get the real packaging price |
-| Depositor wants the old design | Med | Low | [TBC] | Message with new design; refund if they ask |
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Printer time runs out | High | High | Two printers; batch cartridges; book slots early |
+| Cooling misses the target | Med | High | Promise measured numbers only; "swirl" in the instructions |
+| Cartridge leaks: found at the clip hole (T9) | High | High | Redesign the hole; test every unit; replace leaking cartridges free |
+| Parts fall apart without glue (T6, T7) | High | High | Redesign the joints; glue v8 until then |
+| Frozen cartridges expand and don't fit (T8) | High | High | Leave room for freezing |
+| Unit cost over the price limit | Med | Med | Weekly BOM review; get the real packaging price |
+| Depositor wants the old design | Med | Low | Message with new design; refund if they ask |
 
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A6 — Feedback log
+## A7 — Feedback log
 
 | Who | Saw | Said | Action |
 |---|---|---|---|
@@ -781,14 +800,14 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A7 — Change requests, prioritised
+## A8 — Change requests, prioritised
 
 | # | Request | What we changed | Proof |
 |---|---|---|---|
-| 1 | **B3:** might be too bulky; one buyer who tried it: heavy | Slim 65 mm jacket, 141.6 mm wide; weigh it (T11) | A17, v7 |
-| 2 | **B1:** don't twist the cap every time | Two half domes swing open, no cap | A17, v8 |
+| 1 | **B3:** might be too bulky; one buyer who tried it: heavy | Slim 65 mm jacket, 141.6 mm wide; weigh it (T11) | A18, v7 |
+| 2 | **B1:** don't twist the cap every time | Two half domes swing open, no cap | A18, v8 |
 | 3 | **B2:** fears leaking | Fill plug; leak test found a leak at the clip hole, redesign | T9 |
-| 4 | **B4:** nothing put in the drink | Dropped the sticks for a jacket | A17 |
+| 4 | **B4:** nothing put in the drink | Dropped the sticks for a jacket | A18 |
 | 5 | **Survey:** price | Jacket-only option at S$29 | 10 |
 | 6 | **One customer:** own bigger bottle | Resizable version, in development | – |
 
@@ -797,7 +816,7 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A8 — Cooling: measured and model
+## A9 — Cooling: measured and model
 
 ::: cols w3-2
 | Minute | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
@@ -825,12 +844,12 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 :::
 :::
 
-<p class="src">Model: 500 mL, 32 °C outside. Cross-checked by a separate Python simulation. Files: cooling-check-v12.xlsx, jacket-design-calculation.xlsx. Room temperature in the test: [TBC]</p>
+<p class="src">Model: 500 mL, 32 °C outside. Cross-checked by a separate Python simulation. Files: cooling-check-v12.xlsx, jacket-design-calculation.xlsx. Room temperature in the test: 25 °C.</p>
 
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A9 — Print plan
+## A10 — Print plan
 
 | Part | Qty | Material | Filament (g) | Print time |
 |---|---|---|---|---|
@@ -848,7 +867,7 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A10 — Prototype wall
+## A11 — Prototype wall
 
 ::: cols
 ::: fit
@@ -875,7 +894,7 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A11 — Colour and facet options
+## A12 — Colour and facet options
 
 ::: cols
 ::: fit
@@ -890,7 +909,7 @@ Thermometer readings, 5 filled cartridges, water swirled every 5 min (30 Nov).
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A12 — Break-even and fixed costs
+## A13 — Break-even and fixed costs
 
 ::: cols w2-3
 | Spent once | S$ |
@@ -926,7 +945,7 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A13 — One-page sales plan
+## A14 — One-page sales plan
 
 | Item | Our plan |
 |---|---|
@@ -936,13 +955,13 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 | **Purchase** | Google Form pre-order |
 | **Model** | Direct sale: S$29 jacket, S$39 with bottle, spare cartridges planned; leaking cartridge replaced free |
 | **Payment, delivery** | PayNow or bank transfer: S$5 deposit, balance on deliver in person, December; refund if they ask |
-| **Posting rhythm** | [TBC: posts per week] |
+| **Posting rhythm** | 2 posts per week |
 | **Goal** | 5 paid orders at 50% margin or more; 3 so far |
 
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A14 — Tests done, by the team
+## A15 — Tests done, by the team
 
 | Code | Test | On | Pass line | Result |
 |---|---|---|---|---|
@@ -958,12 +977,12 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 | **T10** | 1 m drop | First unit | Nothing breaks | Passed: survived |
 | **T12** | Target player uses the jacket | v8, 1 person | 4 of 5 in under 60 s | One buyer tried it: "heavy" |
 
-<p class="src">Also modelled in Excel (A8): M1 swirled, M2 still, M3 hours cold, M4 sticks vs jacket, M5 bottle widths.</p>
+<p class="src">Also modelled in Excel (A9): M1 swirled, M2 still, M3 hours cold, M4 sticks vs jacket, M5 bottle widths.</p>
 
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A15 — Tests still to do
+## A16 — Tests still to do
 
 | Code | Test | Pass line (proposed) | Why |
 |---|---|---|---|
@@ -976,7 +995,7 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A16 — Channel evidence
+## A17 — Channel evidence
 
 ::: cols
 ::: fit
@@ -1007,7 +1026,7 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A17 — Version history
+## A18 — Version history
 
 | Version | Problem found | What we did |
 |---|---|---|
@@ -1019,12 +1038,12 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 | **v7** · 27–28 Nov | Slow cooling, wobble, bulky | Thin face + ribs, snug holes, slim; mini to test tops |
 | **v8** · by 1 Dec | Flaps fell through, cap misaligned, core came out | <mark>Hinged half domes</mark>, gem lock, one-piece core and shell |
 
-<p class="src">A resizable version (wider opening, handle, no lock) is still being developed. Earlier prints: A10.</p>
+<p class="src">A resizable version (wider opening, handle, no lock) is still being developed. Earlier prints: A11.</p>
 
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A18 — All dimensions
+## A19 — All dimensions
 
 | Dimension | Value | Why |
 |---|---|---|
@@ -1040,7 +1059,7 @@ Through a shop we miss the 50% goal, so we sell direct. Posters about S$3 and 10
 ---
 
 <!-- .slide: class="band annex nodoodle" -->
-## A19 — Hold-time readings (T3)
+## A20 — Hold-time readings (T3)
 
 | About hour | 0 | 1 | 2 | 3 | 6 | 8 |
 |---|---|---|---|---|---|---|

@@ -57,7 +57,7 @@
       };
     },
 
-    // 09 and A4: plan to the Gala, dates in December (start, end)
+    // 09 and A5: plan to the Gala, dates in December (start, end)
     gantt: () => {
       const rows = [
         ['Order parts', 2, 4, 'Shopee 2–5 days, gel in stock', false], ['Redesign', 2, 4, 'joints, leak, frozen fit, while parts ship', false], ['Print 4–5 jackets', 4, 14, 'two printers, about 3 a week: the critical path', true],
